@@ -242,6 +242,35 @@ if (!$totalResult) {
 $totalOmset = mysqli_fetch_assoc($totalResult);
 $sisaTagihan = (float) $totalOmset['total_nominal'] - (float) $totalOmset['total_dibayar'];
 
+$todayInJakarta = (new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta')))->format('Y-m-d');
+$overdueStmt = mysqli_prepare($conn, 'SELECT id, nama, tanggal FROM omset
+    WHERE nominal IS NOT NULL AND COALESCE(dibayar, 0) < nominal AND tanggal IS NOT NULL AND tanggal <= ?' . billing_data_scope_sql() . '
+    ORDER BY tanggal ASC, nama ASC');
+if (!$overdueStmt) {
+    http_response_code(500);
+    die('Gagal menyiapkan daftar tagihan jatuh tempo: ' . htmlspecialchars(mysqli_error($conn), ENT_QUOTES, 'UTF-8'));
+}
+mysqli_stmt_bind_param($overdueStmt, 's', $todayInJakarta);
+if (!mysqli_stmt_execute($overdueStmt)) {
+    $error = mysqli_stmt_error($overdueStmt);
+    mysqli_stmt_close($overdueStmt);
+    http_response_code(500);
+    die('Gagal mengambil daftar tagihan jatuh tempo: ' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8'));
+}
+$overdueResult = mysqli_stmt_get_result($overdueStmt);
+if (!$overdueResult) {
+    $error = mysqli_stmt_error($overdueStmt);
+    mysqli_stmt_close($overdueStmt);
+    http_response_code(500);
+    die('Gagal membaca daftar tagihan jatuh tempo: ' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8'));
+}
+$overdueOmset = [];
+while ($overdueRow = mysqli_fetch_assoc($overdueResult)) {
+    $overdueOmset[] = $overdueRow;
+}
+mysqli_free_result($overdueResult);
+mysqli_stmt_close($overdueStmt);
+
 $paymentHistoryResult = mysqli_query($conn, 'SELECT p.omset_id, p.nominal, p.metode_pembayaran, p.tanggal
     FROM omset_pembayaran p
     INNER JOIN omset o ON o.id = p.omset_id
@@ -276,6 +305,7 @@ mysqli_free_result($paymentHistoryResult);
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
 
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/responsive-admin.css" rel="stylesheet">
     <link href="css/form-inputs.css" rel="stylesheet">
     <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 
@@ -353,7 +383,7 @@ mysqli_free_result($paymentHistoryResult);
 
                 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
                     <form class="form-inline">
-                        <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <button id="sidebarToggleTop" class="btn btn-link d-lg-none rounded-circle mr-3">
                             <i class="fa fa-bars"></i>
                         </button>
                     </form>
@@ -399,6 +429,22 @@ mysqli_free_result($paymentHistoryResult);
                             <?php if ($message !== ''): ?>
                                 <div class="alert alert-<?= $messageType; ?>" role="alert"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></div>
                             <?php endif; ?>
+                            <?php if ($overdueOmset): ?>
+                                <div class="alert alert-danger" role="alert">
+                                    <h6 class="alert-heading font-weight-bold"><i class="fas fa-exclamation-circle mr-1"></i><?= count($overdueOmset); ?> tagihan omset sudah jatuh tempo</h6>
+                                    <ul class="mb-0 pl-4">
+                                        <?php foreach ($overdueOmset as $overdueRow): ?>
+                                            <li>
+                                                <strong><?= htmlspecialchars($overdueRow['nama'] ?: 'Nama tidak tersedia', ENT_QUOTES, 'UTF-8'); ?></strong>
+                                                — jatuh tempo <?= htmlspecialchars(date('d-m-Y', strtotime($overdueRow['tanggal'])), ENT_QUOTES, 'UTF-8'); ?>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            <?php endif; ?>
+                            <div class="text-right text-muted small mb-3">
+                                Waktu WIB: <time id="asa-live-clock" aria-live="off"></time>
+                            </div>
                             <div class="row">
                                 <div class="col-md-4 mb-3">
                                     <div class="card border-left-success shadow-sm h-100">
@@ -590,8 +636,28 @@ mysqli_free_result($paymentHistoryResult);
 
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
-    <script src="js/sb-admin-2.min.js"></script>
+    <script src="js/sb-admin-2.js"></script>
     <script src="js/form-inputs.js"></script>
+    <script>
+        (() => {
+            const clock = document.getElementById('asa-live-clock');
+            const formatter = new Intl.DateTimeFormat('id-ID', {
+                timeZone: 'Asia/Jakarta',
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            const updateClock = () => {
+                clock.textContent = formatter.format(new Date());
+            };
+            updateClock();
+            window.setInterval(updateClock, 1000);
+        })();
+    </script>
 
     <script src="vendor/datatables/jquery.dataTables.min.js"></script>
     <script src="vendor/datatables/dataTables.bootstrap4.min.js"></script>

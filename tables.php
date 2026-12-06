@@ -24,6 +24,7 @@ $result = mysqli_query($conn, 'SELECT * FROM datapelangganasa WHERE 1=1' . billi
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
 
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/responsive-admin.css" rel="stylesheet">
     <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 
 </head>
@@ -100,7 +101,7 @@ $result = mysqli_query($conn, 'SELECT * FROM datapelangganasa WHERE 1=1' . billi
 
                 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
                     <form class="form-inline">
-                        <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <button id="sidebarToggleTop" class="btn btn-link d-lg-none rounded-circle mr-3">
                             <i class="fa fa-bars"></i>
                         </button>
                     </form>
@@ -234,7 +235,7 @@ $result = mysqli_query($conn, 'SELECT * FROM datapelangganasa WHERE 1=1' . billi
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-    <script src="js/sb-admin-2.min.js"></script>
+    <script src="js/sb-admin-2.js"></script>
     <script src="vendor/datatables/jquery.dataTables.min.js"></script>
     <script src="vendor/datatables/dataTables.bootstrap4.min.js"></script>
     <script src="js/demo/datatables-demo.js?v=3"></script>

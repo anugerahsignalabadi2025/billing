@@ -1,0 +1,198 @@
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#content,
+#content-wrapper {
+  min-width: 0;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.card-header.d-flex {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card-header.d-flex > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.sidebar-close-item {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #content-wrapper {
+    width: calc(100% - 14rem);
+  }
+
+  body.sidebar-toggled #content-wrapper {
+    width: calc(100% - 6.5rem);
+  }
+}
+
+@media (max-width: 767.98px) {
+  #wrapper {
+    display: block;
+  }
+
+  #content-wrapper {
+    width: 100%;
+  }
+
+  #accordionSidebar.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1035;
+    width: min(14rem, 85vw) !important;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  #accordionSidebar.sidebar.toggled {
+    width: min(14rem, 85vw) !important;
+    transform: translateX(-100%);
+  }
+
+  #accordionSidebar.sidebar:not(.toggled) {
+    transform: translateX(0);
+    box-shadow: 0 0 1.5rem rgba(0, 0, 0, 0.2);
+  }
+
+  #accordionSidebar.sidebar .sidebar-close-item {
+    display: block;
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    margin: 0;
+  }
+
+  #accordionSidebar.sidebar .sidebar-close-item button {
+    color: #fff;
+    padding: 0.4rem 0.6rem;
+  }
+
+  #accordionSidebar.sidebar .nav-item .nav-link {
+    width: 100%;
+    padding: 1rem;
+    text-align: left;
+  }
+
+  #accordionSidebar.sidebar .nav-item .nav-link span {
+    display: inline;
+    font-size: 0.85rem;
+  }
+
+  #accordionSidebar.sidebar .nav-item .nav-link i {
+    margin-right: 0.25rem;
+  }
+
+  #accordionSidebar.sidebar .nav-item .collapse,
+  #accordionSidebar.sidebar .nav-item .collapsing {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin: 0 1rem;
+  }
+
+  #accordionSidebar.sidebar .nav-item .collapse .collapse-inner {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .container-fluid {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .topbar {
+    position: relative;
+    z-index: 1030;
+    min-height: 3.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .topbar .navbar-nav {
+    flex-direction: row;
+  }
+
+  .topbar .nav-item .nav-link {
+    padding-right: 0.4rem;
+    padding-left: 0.4rem;
+  }
+
+  .topbar .img-profile {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .card-header.d-flex > div {
+    width: 100%;
+  }
+
+  .card-header .btn {
+    margin-bottom: 0.25rem;
+    white-space: normal;
+  }
+
+  .table {
+    font-size: 0.875rem;
+  }
+
+  .dataTables_wrapper .row {
+    margin-right: 0;
+    margin-left: 0;
+    row-gap: 0.5rem;
+  }
+
+  .dataTables_wrapper .dataTables_filter input {
+    max-width: calc(100vw - 10rem);
+  }
+
+  .alert.d-flex {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .container-fluid {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .card-body {
+    padding: 0.875rem;
+  }
+
+  .h1,
+  .h2,
+  .h3,
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .topbar {
+    margin-bottom: 1rem !important;
+  }
+}

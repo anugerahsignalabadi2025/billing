@@ -10,19 +10,29 @@
     };
   });
 
-  // Close any open menu accordions when window is resized below 768px
-  $(window).resize(function() {
+  $("#sidebarToggleClose").on('click', function() {
+    $("body").addClass("sidebar-toggled");
+    $(".sidebar").addClass("toggled");
+    $('.sidebar .collapse').collapse('hide');
+  });
+
+  function updateSidebarForViewport() {
+    if (!$(".sidebar").length) {
+      return;
+    }
+
     if ($(window).width() < 768) {
-      $('.sidebar .collapse').collapse('hide');
-    };
-    
-    // Toggle the side navigation when window is resized below 480px
-    if ($(window).width() < 480 && !$(".sidebar").hasClass("toggled")) {
       $("body").addClass("sidebar-toggled");
       $(".sidebar").addClass("toggled");
       $('.sidebar .collapse').collapse('hide');
-    };
-  });
+    } else {
+      $("body").removeClass("sidebar-toggled");
+      $(".sidebar").removeClass("toggled");
+    }
+  }
+
+  updateSidebarForViewport();
+  $(window).on('resize', updateSidebarForViewport);
 
   // Prevent the content wrapper from scrolling when the fixed side navigation hovered over
   $('body.fixed-nav .sidebar').on('mousewheel DOMMouseScroll wheel', function(e) {

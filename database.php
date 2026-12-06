@@ -20,8 +20,8 @@ if (!is_string($selectedPeriod) || ($selectedPeriod !== '' && !preg_match('/^\d{
 
 if (($_GET['export'] ?? '') === 'excel') {
     $exportSql = "SELECT * FROM arsip_bulanan
-        WHERE (jenis_data <> 'omset'
-            OR (jenis_data = 'omset' AND nominal IS NOT NULL AND COALESCE(dibayar, 0) >= nominal))"
+        WHERE jenis_data IN ('omset', 'pengeluaran_takterduga')
+            AND (jenis_data <> 'omset' OR (nominal IS NOT NULL AND COALESCE(dibayar, 0) >= nominal))"
         . billing_data_scope_sql('arsip_bulanan');
     if ($selectedPeriod !== '') {
         $exportSql .= " AND periode_arsip = ?";
@@ -114,8 +114,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'archi
 
             $archiveQueries = [
                 "INSERT INTO arsip_bulanan (periode_arsip, jenis_data, data_id, nama_pengeluaran, keterangan, nominal, tanggal, owner_admin_id)
-                 SELECT ?, 'pengeluaran_tetap', e.id, e.nama_pengeluaran, e.keterangan, e.nominal, e.tanggal, e.owner_admin_id FROM pengeluaran_tetap e WHERE 1=1" . billing_data_scope_sql('e'),
-                "INSERT INTO arsip_bulanan (periode_arsip, jenis_data, data_id, nama_pengeluaran, keterangan, nominal, tanggal, owner_admin_id)
                  SELECT ?, 'pengeluaran_takterduga', e.id, e.nama_pengeluaran, e.keterangan, e.nominal, e.tanggal, e.owner_admin_id FROM pengeluaran_takterduga e WHERE 1=1" . billing_data_scope_sql('e'),
             ];
             foreach ($archiveQueries as $query) {
@@ -140,19 +138,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'archi
             $resetPaid = mysqli_stmt_affected_rows($resetPaidStmt);
             mysqli_stmt_close($resetPaidStmt);
 
-            $deletedExpenses = 0;
-            foreach (['pengeluaran_tetap', 'pengeluaran_takterduga'] as $table) {
-                if (!mysqli_query($conn, "DELETE FROM `$table` WHERE 1=1" . billing_data_scope_sql())) {
-                    throw new RuntimeException('Gagal mengosongkan data pengeluaran aktif.');
-                }
-                $deletedExpenses += mysqli_affected_rows($conn);
+            if (!mysqli_query($conn, 'DELETE FROM pengeluaran_takterduga WHERE 1=1' . billing_data_scope_sql())) {
+                throw new RuntimeException('Gagal mengosongkan data pengeluaran takterduga aktif.');
             }
+            $deletedUnexpectedExpenses = mysqli_affected_rows($conn);
 
             if (!mysqli_commit($conn)) {
                 throw new RuntimeException('Gagal menyelesaikan transaksi rekap.');
             }
             $selectedPeriod = $periodeArsipSekarang;
-            $message = "Rekap selesai. $resetPaid tagihan lunas disalin ke arsip dan pembayaran aktifnya direset menjadi Rp0 (belum lunas); cicilan dan tagihan belum lunas tetap tersimpan. $deletedExpenses data pengeluaran dipindahkan ke arsip.";
+            $message = "Rekap selesai. $resetPaid tagihan lunas disalin ke arsip dan pembayaran aktifnya direset menjadi Rp0 (belum lunas); cicilan dan tagihan belum lunas tetap tersimpan. $deletedUnexpectedExpenses data pengeluaran takterduga dipindahkan ke arsip. Data pengeluaran tetap tidak diubah.";
         } catch (Throwable $exception) {
             mysqli_rollback($conn);
             $message = $exception instanceof RuntimeException
@@ -165,8 +160,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'archi
 
 $periodsResult = mysqli_query($conn, "SELECT periode_arsip, COUNT(*) AS jumlah
     FROM arsip_bulanan
-    WHERE (jenis_data <> 'omset'
-        OR (jenis_data = 'omset' AND nominal IS NOT NULL AND COALESCE(dibayar, 0) >= nominal))" . billing_data_scope_sql() . "
+    WHERE jenis_data IN ('omset', 'pengeluaran_takterduga')
+        AND (jenis_data <> 'omset' OR (nominal IS NOT NULL AND COALESCE(dibayar, 0) >= nominal))" . billing_data_scope_sql() . "
     GROUP BY periode_arsip
     ORDER BY periode_arsip DESC");
 if (!$periodsResult) {
@@ -182,8 +177,8 @@ if ($selectedPeriod === '' && $archivePeriods) {
 }
 
 $archiveSql = "SELECT * FROM arsip_bulanan
-    WHERE (jenis_data <> 'omset'
-        OR (jenis_data = 'omset' AND nominal IS NOT NULL AND COALESCE(dibayar, 0) >= nominal))" . billing_data_scope_sql();
+    WHERE jenis_data IN ('omset', 'pengeluaran_takterduga')
+        AND (jenis_data <> 'omset' OR (nominal IS NOT NULL AND COALESCE(dibayar, 0) >= nominal))" . billing_data_scope_sql();
 $totalsSql = "SELECT COALESCE(SUM(nominal), 0) AS nominal, COALESCE(SUM(dibayar), 0) AS dibayar
     FROM arsip_bulanan
     WHERE jenis_data = 'omset' AND nominal IS NOT NULL AND COALESCE(dibayar, 0) >= nominal" . billing_data_scope_sql();
@@ -261,6 +256,7 @@ $selectedPeriodLabel = $selectedPeriod === ''
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/responsive-admin.css" rel="stylesheet">
     <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 </head>
 
@@ -301,24 +297,24 @@ $selectedPeriodLabel = $selectedPeriod === ''
         <div id="content-wrapper" class="d-flex flex-column">
             <div id="content">
                 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
-                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3"><i class="fa fa-bars"></i></button>
+                    <button id="sidebarToggleTop" class="btn btn-link d-lg-none rounded-circle mr-3"><i class="fa fa-bars"></i></button>
                     <ul class="navbar-nav ml-auto"><li class="nav-item"><span class="nav-link"><?= htmlspecialchars($_SESSION['username'] ?? 'Admin', ENT_QUOTES, 'UTF-8'); ?></span></li></ul>
                 </nav>
 
                 <div class="container-fluid">
-                    <h1 class="h3 mb-4 text-gray-800">Rekap Semua Data</h1>
+                    <h1 class="h3 mb-4 text-gray-800">Rekap Omset dan Pengeluaran Takterduga</h1>
                     <?php if ($message !== ''): ?>
                         <div class="alert alert-<?= $messageType; ?>" role="alert"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></div>
                     <?php endif; ?>
                     <div class="card shadow mb-4">
-                        <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Rekap Semua Data</h6></div>
+                        <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Rekap Omset dan Pengeluaran Takterduga</h6></div>
                         <div class="card-body">
                             <?php if (billing_can('update')): ?>
-                                <p>Rekap menyalin tagihan lunas penuh ke arsip lalu mereset pembayaran aktifnya menjadi Rp0 (belum lunas). Data tagihan tetap ada di Omset; cicilan dan tagihan belum lunas tidak berubah. Seluruh pengeluaran aktif juga dipindahkan ke arsip.</p>
-                                <form method="post" onsubmit="return confirm('Rekap semua periode? Tagihan lunas akan disalin ke arsip dan pembayaran aktifnya direset menjadi Rp0 (belum lunas), tanpa menghapus datanya. Cicilan dan tagihan belum lunas tetap tidak berubah. Seluruh pengeluaran aktif akan dipindahkan ke arsip.');">
+                                <p>Rekap menyalin tagihan lunas penuh dan pengeluaran takterduga ke arsip. Pembayaran aktif tagihan lunas direset menjadi Rp0 (belum lunas); cicilan dan tagihan belum lunas tetap tersimpan. Data pengeluaran tetap tidak diubah.</p>
+                                <form method="post" onsubmit="return confirm('Rekap omset dan pengeluaran takterduga? Tagihan lunas akan disalin ke arsip dan pembayaran aktifnya direset menjadi Rp0 (belum lunas), tanpa menghapus data tagihan. Cicilan dan tagihan belum lunas tetap tidak berubah. Pengeluaran takterduga akan dipindahkan ke arsip. Data pengeluaran tetap tidak diubah.');">
                                     <input type="hidden" name="action" value="archive_all_paid">
                                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
-                                    <button type="submit" class="btn btn-danger"><i class="fas fa-archive"></i> Rekap Semua Data Lunas</button>
+                                    <button type="submit" class="btn btn-danger"><i class="fas fa-archive"></i> Rekap Omset &amp; Pengeluaran Takterduga</button>
                                 </form>
                             <?php else: ?>
                                 <p class="mb-0">Anda tidak memiliki izin UPDATE untuk menjalankan rekap.</p>
@@ -399,7 +395,7 @@ $selectedPeriodLabel = $selectedPeriod === ''
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-    <script src="js/sb-admin-2.min.js"></script>
+    <script src="js/sb-admin-2.js"></script>
     <script src="vendor/datatables/jquery.dataTables.min.js"></script>
     <script src="vendor/datatables/dataTables.bootstrap4.min.js"></script>
     <script src="js/demo/datatables-demo.js?v=3"></script>

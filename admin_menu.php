@@ -28,3 +28,14 @@ if (empty($_SESSION['csrf_token'])) {
     </a>
 </li>
 <?php endif; ?>
+<li class="nav-item">
+    <a class="nav-link" href="logout.php">
+        <i class="fas fa-fw fa-sign-out-alt"></i>
+        <span>Logout</span>
+    </a>
+</li>
+<li class="nav-item sidebar-close-item">
+    <button id="sidebarToggleClose" type="button" class="btn btn-link" aria-label="Tutup menu">
+        <i class="fas fa-times"></i> Tutup
+    </button>
+</li>

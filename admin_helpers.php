@@ -48,6 +48,7 @@ function billing_prepare_admin_tables($connection)
         can_create TINYINT(1) NOT NULL DEFAULT 0,
         can_delete TINYINT(1) NOT NULL DEFAULT 0,
         can_update TINYINT(1) NOT NULL DEFAULT 0,
+        account_type VARCHAR(20) NOT NULL DEFAULT 'admin',
         is_active TINYINT(1) NOT NULL DEFAULT 1,
         last_seen_at DATETIME NULL,
         created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -56,6 +57,18 @@ function billing_prepare_admin_tables($connection)
     if (!mysqli_query($connection, $adminTableSql)) {
         http_response_code(500);
         die('Gagal menyiapkan tabel akun admin: ' . htmlspecialchars(mysqli_error($connection), ENT_QUOTES, 'UTF-8'));
+    }
+
+    $accountTypeResult = mysqli_query($connection, "SHOW COLUMNS FROM app_admin_users LIKE 'account_type'");
+    if (!$accountTypeResult) {
+        http_response_code(500);
+        die('Gagal memeriksa jenis akun admin: ' . htmlspecialchars(mysqli_error($connection), ENT_QUOTES, 'UTF-8'));
+    }
+    $hasAccountType = mysqli_num_rows($accountTypeResult) > 0;
+    mysqli_free_result($accountTypeResult);
+    if (!$hasAccountType && !mysqli_query($connection, "ALTER TABLE app_admin_users ADD COLUMN account_type VARCHAR(20) NOT NULL DEFAULT 'admin' AFTER can_update")) {
+        http_response_code(500);
+        die('Gagal menambahkan jenis akun admin: ' . htmlspecialchars(mysqli_error($connection), ENT_QUOTES, 'UTF-8'));
     }
 
     $columnResult = mysqli_query($connection, "SHOW COLUMNS FROM app_admin_users LIKE 'last_seen_at'");
@@ -86,6 +99,48 @@ function billing_prepare_admin_tables($connection)
     if (!mysqli_query($connection, $activityTableSql)) {
         http_response_code(500);
         die('Gagal menyiapkan tabel log aktivitas: ' . htmlspecialchars(mysqli_error($connection), ENT_QUOTES, 'UTF-8'));
+    }
+}
+
+function billing_prepare_sales_referrals($connection)
+{
+    billing_prepare_admin_tables($connection);
+
+    $tableSql = "CREATE TABLE IF NOT EXISTS sales_referrals (
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        sales_admin_id INT UNSIGNED NOT NULL,
+        created_by_admin_id INT UNSIGNED NULL,
+        nama VARCHAR(150) NOT NULL,
+        notlp VARCHAR(50) NULL,
+        alamat TEXT NULL,
+        paket VARCHAR(100) NULL,
+        komisi DECIMAL(12,2) NULL DEFAULT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_sales_referrals_agent (sales_admin_id),
+        INDEX idx_sales_referrals_creator (created_by_admin_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
+    if (!mysqli_query($connection, $tableSql)) {
+        http_response_code(500);
+        die('Gagal menyiapkan tabel pelanggan sales: ' . htmlspecialchars(mysqli_error($connection), ENT_QUOTES, 'UTF-8'));
+    }
+
+    $commissionColumnResult = mysqli_query($connection, "SHOW COLUMNS FROM sales_referrals LIKE 'komisi'");
+    if (!$commissionColumnResult) {
+        http_response_code(500);
+        die('Gagal memeriksa kolom komisi sales: ' . htmlspecialchars(mysqli_error($connection), ENT_QUOTES, 'UTF-8'));
+    }
+    $hasCommission = mysqli_num_rows($commissionColumnResult) > 0;
+    mysqli_free_result($commissionColumnResult);
+    if (!$hasCommission) {
+        if (!mysqli_query($connection, 'ALTER TABLE sales_referrals ADD COLUMN komisi DECIMAL(12,2) NULL DEFAULT NULL AFTER paket')) {
+            http_response_code(500);
+            die('Gagal menambahkan kolom komisi sales: ' . htmlspecialchars(mysqli_error($connection), ENT_QUOTES, 'UTF-8'));
+        }
+        if (!mysqli_query($connection, 'UPDATE sales_referrals SET komisi = 20000 WHERE komisi IS NULL')) {
+            http_response_code(500);
+            die('Gagal mengisi komisi awal pelanggan sales: ' . htmlspecialchars(mysqli_error($connection), ENT_QUOTES, 'UTF-8'));
+        }
     }
 }
 

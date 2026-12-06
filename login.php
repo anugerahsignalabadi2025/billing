@@ -5,7 +5,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 if (!empty($_SESSION['authenticated'])) {
-    header('Location: dashboard.php');
+    header('Location: ' . (($_SESSION['account_type'] ?? 'admin') === 'sales' ? 'sales.php' : 'dashboard.php'));
     exit;
 }
 
@@ -18,7 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($username !== '' && $username !== 'root') {
         $connection = billing_db_connect();
         if (billing_admin_table_exists($connection)) {
-            $stmt = mysqli_prepare($connection, 'SELECT id, password_hash, can_create, can_delete, can_update, is_active FROM app_admin_users WHERE username = ?');
+            billing_prepare_admin_tables($connection);
+            $stmt = mysqli_prepare($connection, 'SELECT id, password_hash, can_create, can_delete, can_update, account_type, is_active FROM app_admin_users WHERE username = ?');
             if (!$stmt) {
                 mysqli_close($connection);
                 http_response_code(500);
@@ -47,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'delete' => (bool) $admin['can_delete'],
                     'update' => (bool) $admin['can_update'],
                 ];
+                $_SESSION['account_type'] = $admin['account_type'];
                 $lastSeenConnection = billing_db_connect();
                 $lastSeenStmt = mysqli_prepare($lastSeenConnection, 'UPDATE app_admin_users SET last_seen_at = NOW() WHERE id = ?');
                 if (!$lastSeenStmt) {
@@ -65,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 mysqli_stmt_close($lastSeenStmt);
                 mysqli_close($lastSeenConnection);
                 billing_log_activity($username, 'Login berhasil', 'login.php', null, $adminId);
-                header('Location: dashboard.php');
+                header('Location: ' . ($admin['account_type'] === 'sales' ? 'sales.php' : 'dashboard.php'));
                 exit;
             }
         } else {
@@ -81,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($connection) {
             mysqli_close($connection);
             session_regenerate_id(true);
-            unset($_SESSION['admin_user_id'], $_SESSION['permissions'], $_SESSION['acting_as_admin_id'], $_SESSION['acting_as_admin_username']);
+            unset($_SESSION['admin_user_id'], $_SESSION['permissions'], $_SESSION['account_type'], $_SESSION['acting_as_admin_id'], $_SESSION['acting_as_admin_username']);
             $_SESSION['authenticated'] = true;
             $_SESSION['username'] = $username;
             $_SESSION['is_superadmin'] = true;
@@ -113,6 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <!-- Custom styles for this template-->
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="css/responsive-admin.css" rel="stylesheet">
 
     <!-- CSS khusus untuk mengatur logo PNG agar ukurannya pas -->
     <style>
@@ -202,7 +205,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
     <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
+    <script src="js/sb-admin-2.js"></script>
 
 </body>
 

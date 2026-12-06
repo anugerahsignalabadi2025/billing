@@ -46,9 +46,10 @@ if (empty($_SESSION['is_superadmin']) && !empty($_SESSION['admin_user_id'])) {
         http_response_code(500);
         die('Tabel akun admin belum tersedia. Masuk sebagai admin utama untuk menyiapkannya.');
     }
+    billing_prepare_admin_tables($connection);
 
     $adminId = (int) $_SESSION['admin_user_id'];
-    $stmt = mysqli_prepare($connection, 'SELECT is_active, can_create, can_delete, can_update FROM app_admin_users WHERE id = ?');
+    $stmt = mysqli_prepare($connection, 'SELECT is_active, can_create, can_delete, can_update, account_type FROM app_admin_users WHERE id = ?');
     if (!$stmt) {
         mysqli_close($connection);
         http_response_code(500);
@@ -78,6 +79,7 @@ if (empty($_SESSION['is_superadmin']) && !empty($_SESSION['admin_user_id'])) {
         'delete' => (bool) $admin['can_delete'],
         'update' => (bool) $admin['can_update'],
     ];
+    $_SESSION['account_type'] = $admin['account_type'];
 
     $lastSeenConnection = billing_db_connect();
     $lastSeenStmt = mysqli_prepare($lastSeenConnection, 'UPDATE app_admin_users SET last_seen_at = NOW() WHERE id = ?');
@@ -128,11 +130,25 @@ if (!empty($_SESSION['is_superadmin']) && isset($_SESSION['acting_as_admin_id'])
 if (isset($permissionByPage[$currentPage])) {
     billing_require_permission($permissionByPage[$currentPage]);
 }
+if (empty($_SESSION['is_superadmin']) && ($_SESSION['account_type'] ?? 'admin') === 'sales' && $currentPage !== 'sales.php') {
+    http_response_code(403);
+    die('Akun sales hanya dapat melihat daftar pelanggan referral.');
+}
 if ($currentPage === 'omset.php' && in_array($_POST['action'] ?? '', ['update_payment', 'add_payment'], true)) {
     billing_require_permission('update');
 }
 if ($currentPage === 'database.php' && ($_POST['action'] ?? '') === 'archive_all_paid') {
     billing_require_permission('update');
+}
+if ($currentPage === 'sales.php' && !empty($_POST['action'])) {
+    $salesPermission = match ($_POST['action']) {
+        'save' => !empty($_POST['id']) ? 'update' : 'create',
+        'delete' => 'delete',
+        default => null,
+    };
+    if ($salesPermission !== null) {
+        billing_require_permission($salesPermission);
+    }
 }
 
 $activityByPage = [
@@ -158,6 +174,12 @@ if ($currentPage === 'omset.php' && in_array($_POST['action'] ?? '', ['update_pa
         : 'Permintaan UPDATE pembayaran omset';
 } elseif ($currentPage === 'database.php' && ($_POST['action'] ?? '') === 'archive_all_paid') {
     $activity = 'Permintaan rekap semua data lunas';
+} elseif ($currentPage === 'sales.php' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $activity = match ($_POST['action'] ?? '') {
+        'save' => !empty($_POST['id']) ? 'Permintaan update pelanggan referral' : 'Permintaan tambah pelanggan referral',
+        'delete' => 'Permintaan hapus pelanggan referral',
+        default => null,
+    };
 } elseif ($currentPage === 'admins.php' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $adminAction = $_POST['action'] ?? '';
     $activity = match ($adminAction) {
