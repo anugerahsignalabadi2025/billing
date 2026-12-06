@@ -326,18 +326,23 @@ $isEditing = (int) ($formValues['id'] ?? $editReferral['id'] ?? 0) > 0;
                     <?php endif; ?>
 
                     <div class="card shadow mb-4">
-                        <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Daftar Pelanggan</h6></div>
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">
+                                Daftar Pelanggan <span class="badge badge-primary"><?= count($referrals); ?> pelanggan</span>
+                            </h6>
+                        </div>
                         <div class="card-body">
                             <?php if ($isSalesAccount): ?><p class="text-muted">Komisi setiap pelanggan ditentukan oleh admin.</p><?php endif; ?>
                             <div class="table-responsive">
                                 <table class="table table-bordered" width="100%" cellspacing="0">
-                                    <thead><tr><?php if ($isAdmin): ?><th>Sales</th><?php endif; ?><th>Nama</th><th>No. Telepon</th><th>Alamat</th><th>Paket</th><th>Komisi</th><?php if ($canUpdate || $canDelete): ?><th>Aksi</th><?php endif; ?></tr></thead>
+                                    <thead><tr><th>No.</th><?php if ($isAdmin): ?><th>Sales</th><?php endif; ?><th>Nama</th><th>No. Telepon</th><th>Alamat</th><th>Paket</th><th>Komisi</th><?php if ($canUpdate || $canDelete): ?><th>Aksi</th><?php endif; ?></tr></thead>
                                     <tbody>
                                         <?php if (!$referrals): ?>
-                                            <tr><td colspan="<?= ($isAdmin ? 6 : 5) + (($canUpdate || $canDelete) ? 1 : 0); ?>" class="text-center text-muted">Belum ada pelanggan referral.</td></tr>
+                                            <tr><td colspan="<?= ($isAdmin ? 7 : 6) + (($canUpdate || $canDelete) ? 1 : 0); ?>" class="text-center text-muted">Belum ada pelanggan referral.</td></tr>
                                         <?php else: ?>
-                                            <?php foreach ($referrals as $referral): ?>
+                                            <?php foreach ($referrals as $index => $referral): ?>
                                                 <tr>
+                                                    <td><?= $index + 1; ?></td>
                                                     <?php if ($isAdmin): ?><td><?= htmlspecialchars($referral['sales_username'], ENT_QUOTES, 'UTF-8'); ?></td><?php endif; ?>
                                                     <td><?= htmlspecialchars($referral['nama'], ENT_QUOTES, 'UTF-8'); ?></td>
                                                     <td><?= htmlspecialchars($referral['notlp'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
