@@ -308,6 +308,12 @@ mysqli_free_result($paymentHistoryResult);
     <link href="css/responsive-admin.css" rel="stylesheet">
     <link href="css/form-inputs.css" rel="stylesheet">
     <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <style>
+        .overdue-list {
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+    </style>
 
 </head>
 
@@ -430,16 +436,14 @@ mysqli_free_result($paymentHistoryResult);
                                 <div class="alert alert-<?= $messageType; ?>" role="alert"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></div>
                             <?php endif; ?>
                             <?php if ($overdueOmset): ?>
-                                <div class="alert alert-danger" role="alert">
-                                    <h6 class="alert-heading font-weight-bold"><i class="fas fa-exclamation-circle mr-1"></i><?= count($overdueOmset); ?> tagihan omset sudah jatuh tempo</h6>
-                                    <ul class="mb-0 pl-4">
-                                        <?php foreach ($overdueOmset as $overdueRow): ?>
-                                            <li>
-                                                <strong><?= htmlspecialchars($overdueRow['nama'] ?: 'Nama tidak tersedia', ENT_QUOTES, 'UTF-8'); ?></strong>
-                                                — jatuh tempo <?= htmlspecialchars(date('d-m-Y', strtotime($overdueRow['tanggal'])), ENT_QUOTES, 'UTF-8'); ?>
-                                            </li>
-                                        <?php endforeach; ?>
-                                    </ul>
+                                <div class="alert alert-danger d-flex flex-column flex-sm-row justify-content-between align-items-sm-center" role="status">
+                                    <div>
+                                        <i class="fas fa-exclamation-circle mr-1"></i>
+                                        <strong><?= count($overdueOmset); ?> tagihan omset belum lunas sudah jatuh tempo.</strong>
+                                    </div>
+                                    <button type="button" class="btn btn-outline-danger btn-sm mt-2 mt-sm-0 ml-sm-3 flex-shrink-0" data-toggle="modal" data-target="#overdueModal">
+                                        <i class="fas fa-list-ul mr-1"></i> Lihat daftar
+                                    </button>
                                 </div>
                             <?php endif; ?>
                             <div class="text-right text-muted small mb-3">
@@ -611,6 +615,39 @@ mysqli_free_result($paymentHistoryResult);
     <a class="scroll-to-top rounded" href="#page-top">
         <i class="fas fa-angle-up"></i>
     </a>
+
+    <?php if ($overdueOmset): ?>
+    <div class="modal fade" id="overdueModal" tabindex="-1" role="dialog" aria-labelledby="overdueModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="overdueModalTitle">
+                        <?= count($overdueOmset); ?> tagihan omset jatuh tempo
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted small">Daftar tagihan yang belum lunas, diurutkan dari tanggal jatuh tempo paling awal.</p>
+                    <ul class="list-group list-group-flush overdue-list">
+                        <?php foreach ($overdueOmset as $overdueRow): ?>
+                            <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                <strong><?= htmlspecialchars($overdueRow['nama'] ?: 'Nama tidak tersedia', ENT_QUOTES, 'UTF-8'); ?></strong>
+                                <span class="text-muted small ml-3 flex-shrink-0">
+                                    Jatuh tempo <?= htmlspecialchars(date('d-m-Y', strtotime($overdueRow['tanggal'])), ENT_QUOTES, 'UTF-8'); ?>
+                                </span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
 
     <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">

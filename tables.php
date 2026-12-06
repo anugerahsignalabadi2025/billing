@@ -3,7 +3,55 @@ require_once __DIR__ . '/auth.php';
 
 $conn = mysqli_connect("localhost", "root", "maruto33", "billing_asa"); 
 
-$result = mysqli_query($conn, 'SELECT * FROM datapelangganasa WHERE 1=1' . billing_data_scope_sql() . ' ORDER BY id ASC');
+$result = mysqli_query($conn, 'SELECT c.*,
+        COALESCE(r.total_tagihan, 0) AS total_tagihan,
+        COALESCE(r.total_dibayar, 0) AS total_dibayar,
+        COALESCE(r.jumlah_tagihan, 0) AS jumlah_tagihan
+    FROM datapelangganasa c
+    LEFT JOIN (
+        SELECT o.customer_id, SUM(o.nominal) AS total_tagihan, SUM(o.dibayar) AS total_dibayar, COUNT(*) AS jumlah_tagihan
+        FROM omset o
+        WHERE o.customer_id IS NOT NULL' . billing_data_scope_sql('o') . '
+        GROUP BY o.customer_id
+    ) r ON r.customer_id = c.id
+    WHERE 1=1' . billing_data_scope_sql('c') . '
+    ORDER BY c.id ASC');
+if (!$result) {
+    http_response_code(500);
+    die('Gagal mengambil daftar pelanggan: ' . htmlspecialchars(mysqli_error($conn), ENT_QUOTES, 'UTF-8'));
+}
+
+function tables_customer_duration($installationDate)
+{
+    if (!is_string($installationDate) || $installationDate === '') {
+        return 'Belum ada data';
+    }
+
+    $installedAt = DateTimeImmutable::createFromFormat('!Y-m-d', $installationDate);
+    if (!$installedAt || $installedAt->format('Y-m-d') !== $installationDate) {
+        return 'Belum ada data';
+    }
+
+    $today = new DateTimeImmutable('today');
+    if ($installedAt > $today) {
+        return 'Tanggal pemasangan belum tiba';
+    }
+
+    $duration = $installedAt->diff($today);
+    if ($duration->y === 0 && $duration->m === 0) {
+        return $duration->d . ' hari';
+    }
+
+    $parts = [];
+    if ($duration->y > 0) {
+        $parts[] = $duration->y . ' tahun';
+    }
+    if ($duration->m > 0) {
+        $parts[] = $duration->m . ' bulan';
+    }
+
+    return implode(' ', $parts);
+}
 
 ?>
 
@@ -163,7 +211,26 @@ $result = mysqli_query($conn, 'SELECT * FROM datapelangganasa WHERE 1=1' . billi
                                         <?php while($row = mysqli_fetch_assoc($result)): ?>
                                         <tr>
                                             <td data-order="<?= (int) $row['id']; ?>">0</td>
-                                            <td><?= htmlspecialchars($row["nama"] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
+                                            <td>
+                                                <?php
+                                                $profile = [
+                                                    'nama' => $row['nama'] ?? '',
+                                                    'notlp' => $row['notlp'] ?? '',
+                                                    'alamat' => $row['alamat'] ?? '',
+                                                    'paket' => $row['paket'] ?? '',
+                                                    'tanggal_pemasangan' => $row['tanggal_pemasangan'] ?? '',
+                                                    'lama_berlangganan' => tables_customer_duration($row['tanggal_pemasangan'] ?? null),
+                                                    'total_tagihan' => (float) ($row['total_tagihan'] ?? 0),
+                                                    'total_dibayar' => (float) ($row['total_dibayar'] ?? 0),
+                                                    'jumlah_tagihan' => (int) ($row['jumlah_tagihan'] ?? 0),
+                                                ];
+                                                ?>
+                                                <button type="button" class="btn btn-link p-0 text-left customer-profile-trigger"
+                                                    data-customer="<?= htmlspecialchars(json_encode($profile, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP), ENT_QUOTES, 'UTF-8'); ?>"
+                                                    data-toggle="modal" data-target="#customerProfileModal">
+                                                    <?= htmlspecialchars($row["nama"] ?? '', ENT_QUOTES, 'UTF-8'); ?>
+                                                </button>
+                                            </td>
                                             <td><?= htmlspecialchars((string) ($row["notlp"] ?? ''), ENT_QUOTES, 'UTF-8'); ?></td>
                                             <td><?= htmlspecialchars($row["alamat"] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
                                             <td><?= htmlspecialchars($row["paket"] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
@@ -232,6 +299,58 @@ $result = mysqli_query($conn, 'SELECT * FROM datapelangganasa WHERE 1=1' . billi
         </div>
     </div>
 
+    <div class="modal fade" id="customerProfileModal" tabindex="-1" role="dialog" aria-labelledby="customerProfileName" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-gradient-primary text-white">
+                    <div>
+                        <div class="small text-white-50">PROFIL PELANGGAN</div>
+                        <h5 class="modal-title font-weight-bold" id="customerProfileName"></h5>
+                    </div>
+                    <button class="close text-white" type="button" data-dismiss="modal" aria-label="Tutup">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row text-center mb-4">
+                        <div class="col-6 border-right">
+                            <div class="small text-muted">Total Tagihan Terhubung</div>
+                            <div class="h5 font-weight-bold text-primary mb-0" id="customerProfileRevenue"></div>
+                        </div>
+                        <div class="col-6">
+                            <div class="small text-muted">Total Dibayar</div>
+                            <div class="h5 font-weight-bold text-success mb-0" id="customerProfilePaid"></div>
+                        </div>
+                    </div>
+                    <div class="bg-light rounded p-3 mb-3">
+                        <div class="small text-muted">Lama Berlangganan</div>
+                        <div class="font-weight-bold" id="customerProfileDuration"></div>
+                        <div class="small text-muted mt-2">Tanggal Pemasangan</div>
+                        <div id="customerProfileInstallDate"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <div class="small text-muted">Nomor Telepon</div>
+                            <div id="customerProfilePhone"></div>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <div class="small text-muted">Paket</div>
+                            <div id="customerProfilePackage"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="small text-muted">Alamat</div>
+                            <div id="customerProfileAddress" class="text-break"></div>
+                        </div>
+                    </div>
+                    <div class="small text-muted mt-3" id="customerProfileInvoiceCount"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
@@ -239,6 +358,27 @@ $result = mysqli_query($conn, 'SELECT * FROM datapelangganasa WHERE 1=1' . billi
     <script src="vendor/datatables/jquery.dataTables.min.js"></script>
     <script src="vendor/datatables/dataTables.bootstrap4.min.js"></script>
     <script src="js/demo/datatables-demo.js?v=3"></script>
+    <script>
+        $('.customer-profile-trigger').on('click', function () {
+            var customer = JSON.parse(this.getAttribute('data-customer'));
+            var formatCurrency = function (amount) {
+                return 'Rp ' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(amount);
+            };
+            var setProfileValue = function (selector, value, fallback) {
+                $(selector).text(value || fallback);
+            };
+
+            setProfileValue('#customerProfileName', customer.nama, 'Nama pelanggan');
+            setProfileValue('#customerProfilePhone', customer.notlp, 'Belum ada data');
+            setProfileValue('#customerProfilePackage', customer.paket, 'Belum ada data');
+            setProfileValue('#customerProfileAddress', customer.alamat, 'Belum ada data');
+            setProfileValue('#customerProfileDuration', customer.lama_berlangganan, 'Belum ada data');
+            setProfileValue('#customerProfileInstallDate', customer.tanggal_pemasangan, 'Belum ada data');
+            $('#customerProfileRevenue').text(formatCurrency(customer.total_tagihan));
+            $('#customerProfilePaid').text(formatCurrency(customer.total_dibayar));
+            $('#customerProfileInvoiceCount').text(customer.jumlah_tagihan + ' tagihan terhubung');
+        });
+    </script>
 
 </body>
 
