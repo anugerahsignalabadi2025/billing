@@ -33,3 +33,4 @@ var myPieChart = new Chart(ctx, {
     cutoutPercentage: 80,
   },
 });
+// # untuk menampilkan grafik lingkaran pada halaman demo

@@ -1,6 +1,8 @@
 <?php
+# untuk menampilkan ringkasan usaha
 require_once __DIR__ . '/auth.php';
 
+# mengambil angka harga dari nama paket internet
 function dashboard_package_amount($package)
 {
     if (!is_string($package) || trim($package) === '') {

@@ -1,4 +1,5 @@
 <?php
+# untuk menampilkan daftar pelanggan
 require_once __DIR__ . '/auth.php';
 
 $conn = mysqli_connect("localhost", "root", "maruto33", "billing_asa"); 
@@ -21,6 +22,7 @@ if (!$result) {
     die('Gagal mengambil daftar pelanggan: ' . htmlspecialchars(mysqli_error($conn), ENT_QUOTES, 'UTF-8'));
 }
 
+# menghitung lama berlangganan dari tanggal pemasangan
 function tables_customer_duration($installationDate)
 {
     if (!is_string($installationDate) || $installationDate === '') {

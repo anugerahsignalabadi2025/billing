@@ -16,6 +16,7 @@
     $('.sidebar .collapse').collapse('hide');
   });
 
+  // menyesuaikan tampilan menu samping dengan ukuran layar
   function updateSidebarForViewport() {
     if (!$(".sidebar").length) {
       return;

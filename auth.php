@@ -1,4 +1,5 @@
 <?php
+# untuk memeriksa login dan hak akses
 require_once __DIR__ . '/admin_helpers.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {

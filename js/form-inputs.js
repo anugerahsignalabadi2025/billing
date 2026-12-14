@@ -1,4 +1,6 @@
 (function () {
+    // # untuk memformat input nominal dan tanggal
+    // membersihkan nominal agar hanya berisi angka dan pemisah desimal
     function cleanLocalizedAmount(value) {
         const parts = value.replace(/[^\d,.]/g, '').replace(/\./g, '').split(',');
         const integer = parts.shift() || '';
@@ -6,18 +8,21 @@
         return { integer, decimal, hasDecimal: value.includes(',') };
     }
 
+    // menampilkan pemisah ribuan pada nominal yang diketik
     function formatAmount(value) {
         const amount = cleanLocalizedAmount(value);
         const groupedInteger = amount.integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         return groupedInteger + (amount.hasDecimal ? ',' + amount.decimal : '');
     }
 
+    // memformat nominal yang sudah terisi saat halaman dibuka
     function formatInitialAmount(value) {
         const [integer = '', decimal = ''] = value.split('.');
         const groupedInteger = integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         return groupedInteger + (decimal ? ',' + decimal.slice(0, 2) : '');
     }
 
+    // mengubah nominal ke format yang siap dikirim ke server
     function normalizeAmount(value) {
         const amount = cleanLocalizedAmount(value);
         return amount.integer + (amount.hasDecimal && amount.decimal ? '.' + amount.decimal : '');

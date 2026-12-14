@@ -1,4 +1,5 @@
 <?php
+# untuk menyiapkan tabel database
 require_once __DIR__ . '/auth.php';
 
 mysqli_report(MYSQLI_REPORT_OFF);

@@ -1,6 +1,7 @@
 "use strict";
 
-// Load plugins
+// # untuk mengatur proses build file CSS dan JavaScript
+// memuat alat bantu build
 const autoprefixer = require("gulp-autoprefixer");
 const browsersync = require("browser-sync").create();
 const cleanCSS = require("gulp-clean-css");
@@ -13,10 +14,10 @@ const rename = require("gulp-rename");
 const sass = require("gulp-sass");
 const uglify = require("gulp-uglify");
 
-// Load package.json for banner
+// membaca informasi proyek untuk banner file hasil build
 const pkg = require('./package.json');
 
-// Set the banner content
+// menyiapkan teks banner untuk file hasil build
 const banner = ['/*!\n',
   ' * Start Bootstrap - <%= pkg.title %> v<%= pkg.version %> (<%= pkg.homepage %>)\n',
   ' * Copyright 2013-' + (new Date()).getFullYear(), ' <%= pkg.author %>\n',
@@ -25,7 +26,7 @@ const banner = ['/*!\n',
   '\n'
 ].join('');
 
-// BrowserSync
+// menjalankan server lokal untuk melihat perubahan
 function browserSync(done) {
   browsersync.init({
     server: {
@@ -36,42 +37,42 @@ function browserSync(done) {
   done();
 }
 
-// BrowserSync reload
+// memuat ulang halaman browser
 function browserSyncReload(done) {
   browsersync.reload();
   done();
 }
 
-// Clean vendor
+// menghapus salinan dependensi di folder vendor
 function clean() {
   return del(["./vendor/"]);
 }
 
-// Bring third party dependencies from node_modules into vendor directory
+// menyalin dependensi dari node_modules ke folder vendor
 function modules() {
-  // Bootstrap JS
+  // menyalin Bootstrap
   var bootstrapJS = gulp.src('./node_modules/bootstrap/dist/js/*')
     .pipe(gulp.dest('./vendor/bootstrap/js'));
-  // Bootstrap SCSS
+  // menyalin file SCSS Bootstrap
   var bootstrapSCSS = gulp.src('./node_modules/bootstrap/scss/**/*')
     .pipe(gulp.dest('./vendor/bootstrap/scss'));
-  // ChartJS
+  // menyalin Chart.js
   var chartJS = gulp.src('./node_modules/chart.js/dist/*.js')
     .pipe(gulp.dest('./vendor/chart.js'));
-  // dataTables
+  // menyalin DataTables
   var dataTables = gulp.src([
       './node_modules/datatables.net/js/*.js',
       './node_modules/datatables.net-bs4/js/*.js',
       './node_modules/datatables.net-bs4/css/*.css'
     ])
     .pipe(gulp.dest('./vendor/datatables'));
-  // Font Awesome
+  // menyalin Font Awesome
   var fontAwesome = gulp.src('./node_modules/@fortawesome/**/*')
     .pipe(gulp.dest('./vendor'));
-  // jQuery Easing
+  // menyalin jQuery Easing
   var jqueryEasing = gulp.src('./node_modules/jquery.easing/*.js')
     .pipe(gulp.dest('./vendor/jquery-easing'));
-  // jQuery
+  // menyalin jQuery
   var jquery = gulp.src([
       './node_modules/jquery/dist/*',
       '!./node_modules/jquery/dist/core.js'
@@ -80,6 +81,7 @@ function modules() {
   return merge(bootstrapJS, bootstrapSCSS, chartJS, dataTables, fontAwesome, jquery, jqueryEasing);
 }
 
+// mengompilasi dan mengecilkan file SCSS
 function css() {
   return gulp
     .src("./scss/**/*.scss")
@@ -105,6 +107,7 @@ function css() {
 }
 
 
+// mengecilkan file JavaScript
 function js() {
   return gulp
     .src([
@@ -122,19 +125,19 @@ function js() {
     .pipe(browsersync.stream());
 }
 
-// Watch files
+// memantau perubahan file SCSS, JavaScript, dan HTML
 function watchFiles() {
   gulp.watch("./scss/**/*", css);
   gulp.watch(["./js/**/*", "!./js/**/*.min.js"], js);
   gulp.watch("./**/*.html", browserSyncReload);
 }
 
-// Define complex tasks
+// menyusun tugas build yang dijalankan berurutan atau bersamaan
 const vendor = gulp.series(clean, modules);
 const build = gulp.series(vendor, gulp.parallel(css, js));
 const watch = gulp.series(build, gulp.parallel(watchFiles, browserSync));
 
-// Export tasks
+// menyediakan tugas build yang bisa dijalankan lewat Gulp
 exports.css = css;
 exports.js = js;
 exports.clean = clean;

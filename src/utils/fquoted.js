@@ -1,3 +1,4 @@
+// # untuk membuat pesan kutipan yang dipakai bot
 const config = require('../config');
 const fakeOrder = {
     key: {

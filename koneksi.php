@@ -1,4 +1,5 @@
 <?php
+# untuk menghubungkan aplikasi ke database
 // Konfigurasi Database
 $host     = 'localhost';
 $dbname   = 'billing_asa';

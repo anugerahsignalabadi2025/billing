@@ -39,3 +39,4 @@ module.exports = {
     channelId: '',
     
 };
+// # untuk menyimpan pengaturan bot

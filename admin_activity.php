@@ -1,4 +1,5 @@
 <?php
+# untuk menampilkan riwayat aktivitas admin
 require_once __DIR__ . '/auth.php';
 
 if (empty($_SESSION['is_superadmin'])) {

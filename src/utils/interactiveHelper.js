@@ -1,5 +1,7 @@
+// # untuk menyusun dan mengirim pesan interaktif WhatsApp
 const { generateWAMessageFromContent, proto, isJidGroup } = require('@whiskeysockets/baileys');
 
+// menyiapkan format tombol interaktif WhatsApp
 function buildInteractiveNodes(buttonType = 'mixed') {
     return [{
         tag: 'biz',
@@ -12,6 +14,7 @@ function buildInteractiveNodes(buttonType = 'mixed') {
     }];
 }
 
+// menyiapkan informasi pesan yang dibalas
 function buildContextInfo(quoted, extra = {}) {
     const base = {};
 
@@ -28,6 +31,7 @@ function buildContextInfo(quoted, extra = {}) {
     return Object.keys(merged).length ? merged : null;
 }
 
+// membungkus pesan interaktif ke format WhatsApp
 function buildMessage(jid, interactiveMsg) {
     return generateWAMessageFromContent(jid, proto.Message.fromObject({
         viewOnceMessage: {
@@ -39,12 +43,14 @@ function buildMessage(jid, interactiveMsg) {
     }), { userJid: jid });
 }
 
+// mengirim pesan interaktif ke obrolan
 async function relayInteractive(Hanz, jid, message, buttonType) {
     const additionalNodes = buildInteractiveNodes(buttonType);
     if (!isJidGroup(jid)) additionalNodes.push({ tag: 'bot', attrs: { biz_bot: '1' } });
     return Hanz.relayMessage(jid, message.message, { messageId: message.key.id, additionalNodes });
 }
 
+// mengirim pesan dengan tombol pilihan
 async function sendButtons(Hanz, jid, content) {
     const { text, footer = '', buttons = [], quoted, contextInfo: extra = {} } = content;
     const contextInfo = buildContextInfo(quoted, extra);
@@ -66,6 +72,7 @@ async function sendButtons(Hanz, jid, content) {
     return relayInteractive(Hanz, jid, buildMessage(jid, interactiveMsg), 'quick_reply');
 }
 
+// mengirim pesan dengan daftar pilihan
 async function sendListMessage(Hanz, jid, content) {
     const { text, footer = '', buttonTitle = '📂 Pilih', sections = [], quoted, contextInfo: extra = {} } = content;
     const contextInfo = buildContextInfo(quoted, extra);
@@ -98,6 +105,7 @@ async function sendListMessage(Hanz, jid, content) {
     return relayInteractive(Hanz, jid, buildMessage(jid, interactiveMsg), 'single_select');
 }
 
+// mengirim pesan interaktif dengan tombol kustom
 async function sendInteractiveMessage(Hanz, jid, content) {
     const { text, footer = '', buttons = [], quoted, contextInfo: extra = {} } = content;
     const contextInfo = buildContextInfo(quoted, extra);
@@ -113,6 +121,7 @@ async function sendInteractiveMessage(Hanz, jid, content) {
     return relayInteractive(Hanz, jid, buildMessage(jid, interactiveMsg), 'mixed');
 }
 
+// mengirim tombol bersama gambar dari URL
 async function sendButtonWithImage(Hanz, jid, content) {
     const { text, footer = '', buttons = [], imageUrl, quoted, contextInfo: extra = {} } = content;
     const contextInfo = buildContextInfo(quoted, extra);
@@ -145,6 +154,7 @@ async function sendButtonWithImage(Hanz, jid, content) {
     }
 }
 
+// mengirim pesan interaktif dengan gambar dari buffer atau URL
 async function sendInteractiveWithImage(Hanz, jid, content) {
     const { text, footer = '', buttons = [], imageSource, quoted, contextInfo: extra = {} } = content;
     const contextInfo = buildContextInfo(quoted, extra);

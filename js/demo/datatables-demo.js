@@ -33,3 +33,4 @@ $(document).ready(function() {
 
   table.DataTable(options);
 });
+// # untuk menyiapkan tabel interaktif pada halaman demo

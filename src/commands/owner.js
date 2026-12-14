@@ -1,3 +1,4 @@
+// # untuk menjalankan command khusus owner
 const config = require('../config');
 const plugins = require('../utils/PluginLoader');
 const { getDevice } = require('@whiskeysockets/baileys');
@@ -5,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const billingBot = require('../utils/billingBot');
 
+// memeriksa lalu menjalankan command owner
 const handler = async (m) => {
 
     const { command, Hanz, isOwner, isSuperOwner, isGroup, msg, senderNumber, pushname } = m;

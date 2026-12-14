@@ -1,3 +1,4 @@
+// # untuk menghubungkan bot dengan API billing dan mengirim pengingat tagihan
 require('dotenv').config();
 
 const fs = require('fs');
@@ -23,16 +24,19 @@ const resourceAliases = {
     'unexpected-expenses': 'unexpected-expenses',
 };
 
+// memastikan folder penyimpanan pengaturan tersedia
 function ensureDirectory() {
     fs.mkdirSync(databaseDir, { recursive: true });
 }
 
+// membaca file JSON, memakai nilai cadangan jika file belum ada
 function readJson(filePath, fallback) {
     ensureDirectory();
     if (!fs.existsSync(filePath)) return fallback;
     return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
 
+// menyimpan data JSON dengan cara yang aman
 function writeJson(filePath, data) {
     ensureDirectory();
     const tempPath = `${filePath}.${process.pid}.tmp`;
@@ -40,6 +44,7 @@ function writeJson(filePath, data) {
     fs.renameSync(tempPath, filePath);
 }
 
+// mengambil dan memeriksa alamat API serta tokennya
 function getApiConfig() {
     const apiUrl = process.env.BILLING_API_URL;
     const token = process.env.BILLING_API_TOKEN;
@@ -62,6 +67,7 @@ function getApiConfig() {
     return { parsedUrl, token };
 }
 
+// mengirim permintaan ke API billing
 async function requestApi({ method = 'GET', entity, id, query = {}, body }) {
     const { parsedUrl, token } = getApiConfig();
     if (entity) parsedUrl.searchParams.set('entity', entity);
@@ -98,10 +104,12 @@ async function requestApi({ method = 'GET', entity, id, query = {}, body }) {
     }
 }
 
+// menyamakan nama data dengan nama yang dipakai API
 function normalizeResource(resource) {
     return resourceAliases[String(resource || '').toLowerCase()] || null;
 }
 
+// membaca pengaturan pengingat tagihan
 function getReminderSettings() {
     const settings = readJson(settingsPath, { enabled: false });
     if (typeof settings.enabled !== 'boolean') {
@@ -110,10 +118,12 @@ function getReminderSettings() {
     return settings;
 }
 
+// mengaktifkan atau mematikan pengingat tagihan
 function setRemindersEnabled(enabled) {
     writeJson(settingsPath, { enabled: Boolean(enabled) });
 }
 
+// membaca catatan pengingat yang sudah dikirim
 function getReminderState() {
     const state = readJson(reminderStatePath, { sent: {} });
     if (!state || typeof state.sent !== 'object' || Array.isArray(state.sent)) {
@@ -122,17 +132,20 @@ function getReminderState() {
     return state;
 }
 
+// mencatat pengingat yang sudah dikirim
 function markReminderSent(invoiceId, dueDate) {
     const state = getReminderState();
     state.sent[`${invoiceId}:${dueDate}`] = new Date().toISOString();
     writeJson(reminderStatePath, state);
 }
 
+// mengecek apakah pengingat untuk tagihan ini sudah dikirim
 function hasReminderBeenSent(invoiceId, dueDate) {
     const state = getReminderState();
     return Boolean(state.sent[`${invoiceId}:${dueDate}`]);
 }
 
+// mengambil tanggal saat ini sesuai zona waktu yang dipakai
 function getJakartaDate() {
     const parts = new Intl.DateTimeFormat('en-CA', {
         timeZone: process.env.BILLING_REMINDER_TIMEZONE || 'Asia/Jakarta',
@@ -144,6 +157,7 @@ function getJakartaDate() {
     return `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
 }
 
+// mengubah nomor telepon ke format WhatsApp
 function normalizePhoneNumber(phone) {
     let number = String(phone || '').replace(/\D/g, '');
     if (number.startsWith('0')) number = `62${number.slice(1)}`;
@@ -152,10 +166,12 @@ function normalizePhoneNumber(phone) {
     return `${number}@s.whatsapp.net`;
 }
 
+// menampilkan angka dalam format rupiah
 function formatRupiah(amount) {
     return `Rp${new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Number(amount) || 0)}`;
 }
 
+// menyusun isi pesan pengingat tagihan
 function makeReminderMessage(invoice) {
     const amount = Number(invoice.nominal);
     const paid = Number(invoice.dibayar) || 0;
@@ -170,6 +186,7 @@ function makeReminderMessage(invoice) {
         `Jika sudah membayar, mohon abaikan pesan ini. Anda dapat membayar atau mencicil sisa tagihan dengan menghubungi admin ASA.`;
 }
 
+// mengirim pengingat untuk satu tagihan
 async function sendInvoiceReminder(Hanz, invoice, stateDate = getJakartaDate()) {
     const stateKey = `${invoice.id}:${stateDate}`;
     global.billingReminderSending = global.billingReminderSending || new Set();
@@ -189,6 +206,7 @@ async function sendInvoiceReminder(Hanz, invoice, stateDate = getJakartaDate()) 
     }
 }
 
+// mencari dan mengirim pengingat untuk tagihan yang jatuh tempo
 async function sendDueDateReminders() {
     const settings = getReminderSettings();
     if (!settings.enabled || global.billingReminderRunning) return;

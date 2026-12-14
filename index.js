@@ -1,3 +1,4 @@
+// # untuk menjalankan bot WhatsApp dan menghubungkan sesi
 /*
 Powered By Hanz Ofc
 
@@ -37,6 +38,7 @@ const plugins = require('./src/utils/PluginLoader');
 const logger = P({ level: 'silent' });
 
 const _origConsoleLog = console.log;
+// menyaring log koneksi yang tidak perlu
 console.log = function (...args) {
     const str = args[0];
     if (str && typeof str === 'string' && str.startsWith('Closing session')) return;
@@ -59,11 +61,13 @@ const spinnies = new Spinnies({
     }
 });
 
+// meminta jawaban lewat terminal
 function question(query) {
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
     return new Promise(resolve => rl.question(query, ans => { rl.close(); resolve(ans); }));
 }
 
+// menampilkan judul bot saat dijalankan
 function printBanner() {
     console.clear();
     console.log(
@@ -94,6 +98,7 @@ global.conns = global.conns || {};
 
 let pairingRequests = {};
 
+// membuat koneksi bot, menangani pairing, dan mencoba sambung ulang
 async function startBot(authFolder = config.authFolder, isMain = true, customPhone = null) {
     if (isFirstConnect && isMain) {
         printBanner();
@@ -282,6 +287,7 @@ async function startBot(authFolder = config.authFolder, isMain = true, customPho
     return Hanz;
 }
 
+// membuat sesi bot tambahan untuk nomor tertentu
 global.createNewBotInstance = async (targetPhone) => {
     const sessionPath = path.join(__dirname, 'src', 'database', 'jadibot', targetPhone);
 
@@ -308,6 +314,7 @@ global.createNewBotInstance = async (targetPhone) => {
     });
 };
 
+// menghidupkan kembali sesi bot tambahan yang tersimpan
 function autoLoadJadibot() {
     const sessionsDir = path.join(__dirname, 'src', 'database', 'jadibot');
 

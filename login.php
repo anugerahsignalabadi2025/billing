@@ -1,4 +1,5 @@
 <?php
+# untuk login admin
 require_once __DIR__ . '/admin_helpers.php';
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();

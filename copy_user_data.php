@@ -1,4 +1,5 @@
 <?php
+# untuk menyalin data antar admin
 require_once __DIR__ . '/auth.php';
 
 if (empty($_SESSION['is_superadmin'])) {

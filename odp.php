@@ -1,4 +1,6 @@
-<?php require_once __DIR__ . '/auth.php'; ?>
+<?php
+# untuk mengelola data ODP
+require_once __DIR__ . '/auth.php'; ?>
 <!DOCTYPE html>
 <html lang="id">
 

@@ -1,4 +1,5 @@
 <?php
+# untuk menghapus pengeluaran tak terduga
 require_once __DIR__ . '/auth.php';
 
 $conn = billing_db_connect();

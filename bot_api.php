@@ -1,8 +1,10 @@
 <?php
+# untuk menerima permintaan API dari bot
 require_once __DIR__ . '/admin_helpers.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
+# mengirim jawaban JSON lalu menghentikan proses
 function bot_api_respond($statusCode, $payload)
 {
     http_response_code($statusCode);
@@ -10,6 +12,7 @@ function bot_api_respond($statusCode, $payload)
     exit;
 }
 
+# mengikat nilai ke parameter query database
 function bot_api_bind($statement, $types, &$values)
 {
     if ($types === '') {
@@ -23,6 +26,7 @@ function bot_api_bind($statement, $types, &$values)
     return call_user_func_array([$statement, 'bind_param'], $references);
 }
 
+# memeriksa isi data yang dikirim ke API
 function bot_api_validate_payload($entity, $payload, $allowedFields)
 {
     if (!is_array($payload) || array_is_list($payload)) {
@@ -92,6 +96,7 @@ function bot_api_validate_payload($entity, $payload, $allowedFields)
     return $payload;
 }
 
+# menjalankan query database dengan parameter
 function bot_api_run_statement($connection, $sql, $types = '', $values = [])
 {
     $statement = mysqli_prepare($connection, $sql);
@@ -111,6 +116,7 @@ function bot_api_run_statement($connection, $sql, $types = '', $values = [])
     return $statement;
 }
 
+# menghitung status pembayaran dan sisa tagihan
 function bot_api_invoice_status(&$rows)
 {
     foreach ($rows as &$row) {

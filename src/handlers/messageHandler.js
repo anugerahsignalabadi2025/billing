@@ -1,3 +1,4 @@
+// # untuk membaca pesan WhatsApp dan menjalankan command bot
 const fs = require('fs');
 const config = require('../config');
 
@@ -39,6 +40,7 @@ setInterval(() => {
     }
 }, 5 * 60 * 1000);
 
+// mencari ID WhatsApp khusus untuk nomor owner
 async function resolveOwnerLids(Hanz) {
     const resolveList = [
         { numbers: [].concat(config.superOwner), cache: superOwnerLidCache, label: 'SUPER' },
@@ -60,6 +62,7 @@ async function resolveOwnerLids(Hanz) {
     }
 }
 
+// mengambil teks dari berbagai jenis pesan WhatsApp
 function extractMessageText(message) {
     if (!message) return null;
     const type = getContentType(message);
@@ -87,9 +90,12 @@ function extractMessageText(message) {
     }
 }
 
+// memeriksa apakah chat berasal dari grup
 function isGroup(jid) { return jid.endsWith('@g.us'); }
+// memeriksa apakah pesan dikirim oleh akun bot
 function isFromMe(msg) { return msg.key.fromMe; }
 
+// mengambil nomor pengirim dari data pesan
 function getSenderNumber(sender, msg) {
     const candidates = [
         msg?.key?.senderPn,
@@ -103,6 +109,7 @@ function getSenderNumber(sender, msg) {
     return raw.replace(/\D/g, '').replace(/@.+$/, '').split(':')[0];
 }
 
+// memeriksa apakah pengirim adalah owner utama
 function isSuperOwner(sender, msg) {
     const superOwners = [].concat(config.superOwner).map(n => n.replace(/\D/g, ''));
     const senderNumber = getSenderNumber(sender, msg);
@@ -110,16 +117,19 @@ function isSuperOwner(sender, msg) {
     return superOwners.some(n => n === senderNumber) || superOwnerLidCache.has(senderNumber) || fromMe;
 }
 
+// memeriksa apakah pengirim adalah co-owner
 function isCoOwner(sender, msg) {
     const coOwners = [].concat(config.coOwner || []).map(n => n.replace(/\D/g, ''));
     const senderNumber = getSenderNumber(sender, msg);
     return coOwners.some(n => n === senderNumber) || coOwnerLidCache.has(senderNumber);
 }
 
+// memeriksa apakah pengirim termasuk salah satu owner
 function isOwner(sender, msg) {
     return isSuperOwner(sender, msg) || isCoOwner(sender, msg);
 }
 
+// memisahkan nama command dan argumennya dari teks
 function parseCommand(text) {
     const { prefix } = config;
 
@@ -139,6 +149,7 @@ function parseCommand(text) {
     return null;
 }
 
+// memproses pesan masuk, pemeriksaan, dan pemanggilan command
 async function handleMessages(Hanz, m, isMain = true) {
     for (const msg of m.messages) {
         if (!msg.message) continue;
@@ -290,6 +301,7 @@ async function handleMessages(Hanz, m, isMain = true) {
     }
 }
 
+// mengirim pesan sambutan atau perpisahan anggota grup
 async function handleGroupParticipants(Hanz, update) {
     const { id: groupJid, participants, action } = update;
 

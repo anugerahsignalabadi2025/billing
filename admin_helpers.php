@@ -1,4 +1,6 @@
 <?php
+# untuk fungsi database, hak akses, dan aktivitas admin
+# membuka koneksi ke database
 function billing_db_connect()
 {
     mysqli_report(MYSQLI_REPORT_OFF);
@@ -11,6 +13,7 @@ function billing_db_connect()
     return $connection;
 }
 
+# memeriksa apakah tabel admin sudah tersedia
 function billing_admin_table_exists($connection)
 {
     $result = mysqli_query($connection, "SHOW TABLES LIKE 'app_admin_users'");
@@ -24,6 +27,7 @@ function billing_admin_table_exists($connection)
     return $exists;
 }
 
+# melepas kunci yang dipakai saat migrasi data
 function billing_release_data_ownership_lock($connection)
 {
     $result = mysqli_query($connection, "SELECT RELEASE_LOCK('billing_data_ownership_v1') AS released");
@@ -39,6 +43,7 @@ function billing_release_data_ownership_lock($connection)
     }
 }
 
+# membuat dan memperbarui tabel admin serta log aktivitas
 function billing_prepare_admin_tables($connection)
 {
     $adminTableSql = "CREATE TABLE IF NOT EXISTS app_admin_users (
@@ -102,6 +107,7 @@ function billing_prepare_admin_tables($connection)
     }
 }
 
+# menyiapkan tabel pelanggan rujukan sales
 function billing_prepare_sales_referrals($connection)
 {
     billing_prepare_admin_tables($connection);
@@ -144,6 +150,7 @@ function billing_prepare_sales_referrals($connection)
     }
 }
 
+# menambahkan kolom dan aturan pemisahan data tiap admin
 function billing_prepare_data_ownership($connection)
 {
     $migrationTableSql = "CREATE TABLE IF NOT EXISTS app_schema_migrations (
@@ -331,6 +338,7 @@ function billing_prepare_data_ownership($connection)
     billing_release_data_ownership_lock($connection);
 }
 
+# mengambil ID admin yang sedang mengelola data
 function billing_data_owner_id()
 {
     if (!empty($_SESSION['is_superadmin'])) {
@@ -340,12 +348,14 @@ function billing_data_owner_id()
     return isset($_SESSION['admin_user_id']) ? (int) $_SESSION['admin_user_id'] : null;
 }
 
+# mengubah ID pemilik data menjadi nilai untuk query SQL
 function billing_data_owner_sql_value()
 {
     $ownerId = billing_data_owner_id();
     return $ownerId === null ? 'NULL' : (string) (int) $ownerId;
 }
 
+# membuat filter SQL agar admin hanya melihat datanya sendiri
 function billing_data_scope_sql($alias = '', $column = 'owner_admin_id')
 {
     if (!empty($_SESSION['is_superadmin']) && !isset($_SESSION['acting_as_admin_id'])) {
@@ -361,6 +371,7 @@ function billing_data_scope_sql($alias = '', $column = 'owner_admin_id')
     return ' AND ' . $qualifiedColumn . ' = ' . (int) $ownerId;
 }
 
+# menyiapkan tabel pembayaran dan memindahkan data pembayaran lama
 function billing_prepare_payment_records($connection)
 {
     $tableSql = "CREATE TABLE IF NOT EXISTS omset_pembayaran (
@@ -471,6 +482,7 @@ function billing_prepare_payment_records($connection)
     }
 }
 
+# menyimpan aktivitas admin ke log
 function billing_log_activity($username, $activity, $page = null, $targetId = null, $adminUserId = null)
 {
     $connection = billing_db_connect();
@@ -500,6 +512,7 @@ function billing_log_activity($username, $activity, $page = null, $targetId = nu
     mysqli_close($connection);
 }
 
+# menghentikan proses jika admin tidak punya izin
 function billing_require_permission($permission)
 {
     if (!billing_can($permission)) {
@@ -508,6 +521,7 @@ function billing_require_permission($permission)
     }
 }
 
+# memeriksa izin yang dimiliki admin
 function billing_can($permission)
 {
     return !empty($_SESSION['is_superadmin']) || !empty($_SESSION['permissions'][$permission]);

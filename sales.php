@@ -1,4 +1,5 @@
 <?php
+# untuk mengelola data penjualan
 require_once __DIR__ . '/auth.php';
 
 $conn = billing_db_connect();

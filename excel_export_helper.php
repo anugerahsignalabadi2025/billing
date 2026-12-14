@@ -1,4 +1,6 @@
 <?php
+# untuk membantu ekspor data ke Excel
+# membuat file Excel dari judul kolom dan baris data
 function outputExcelWorkbook(string $filename, array $headers, array $rows): void
 {
     header('Content-Type: application/vnd.ms-excel; charset=utf-8');
@@ -32,6 +34,7 @@ function outputExcelWorkbook(string $filename, array $headers, array $rows): voi
     exit;
 }
 
+# membersihkan dan mengamankan teks untuk format XML Excel
 function excelXmlValue(string $value): string
 {
     $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $value);

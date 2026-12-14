@@ -1,3 +1,4 @@
+// # untuk menampilkan menu dan informasi bot
 const config = require('../config');
 const { formatUptime } = require('../utils/helper');
 const plugins = require('../utils/PluginLoader');
@@ -16,6 +17,7 @@ const EXCLUDED_CMDS = [
     'mediamenu',
 ];
 
+// menyusun dan mengirim menu utama
 const handler = async (m) => {
     const { command } = m;
     const p = config.prefix;

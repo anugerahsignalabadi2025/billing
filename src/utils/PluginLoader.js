@@ -1,3 +1,4 @@
+// # untuk memuat command bot dan memperbaruinya saat file berubah
 const path     = require('path');
 const fs       = require('fs');
 const chokidar = require('chokidar');
@@ -23,6 +24,7 @@ const SRC_ROOT  = path.join(__dirname, '..');
 const PROJ_ROOT = path.join(__dirname, '..', '..');
 const LIB_ROOT  = path.join(PROJ_ROOT, 'lib');
 
+// menghapus file plugin dan dependensinya dari cache Node.js
 function purgeCache(filePath) {
     let resolved;
     try { resolved = require.resolve(filePath); } catch { return; }
@@ -40,18 +42,21 @@ function purgeCache(filePath) {
 }
 
 class PluginLoader {
+    // menyiapkan tempat penyimpanan daftar command dan file-nya
     constructor() {
         this.plugins = {};
         this.files   = {};
         this.folder  = path.join(SRC_ROOT, 'commands');
     }
 
+    // mencari file command di folder commands
     _scanFiles() {
         return fs.readdirSync(this.folder)
             .filter(f => f.endsWith('.js'))
             .map(f => path.join(this.folder, f));
     }
 
+    // memuat command dari satu file
     _loadFile(filePath) {
         purgeCache(filePath);
 
@@ -108,6 +113,7 @@ class PluginLoader {
         }
     }
 
+    // menghapus command dari file yang dimatikan
     _unloadFile(filePath) {
         if (this.files[filePath]) {
             const removed = this.files[filePath];
@@ -121,6 +127,7 @@ class PluginLoader {
         }
     }
 
+    // memuat ulang semua command saat file pendukung berubah
     _reloadAllCommands(changedFile) {
         readline.clearLine(process.stdout, 0);
         readline.cursorTo(process.stdout, 0);
@@ -138,6 +145,7 @@ class PluginLoader {
         console.log(chalk.blue(`[LOADER] ${Object.keys(this.plugins).length} command aktif`));
     }
 
+    // memuat command dan memantau perubahan file
     init() {
         for (const f of this._scanFiles()) this._loadFile(f);
         const watchTarget = [SRC_ROOT, LIB_ROOT];
@@ -195,9 +203,13 @@ class PluginLoader {
         return this;
     }
 
+    // mengambil fungsi command berdasarkan namanya
     get(commandName)  { return this.plugins[commandName] || null; }
+    // mengecek apakah command tersedia
     has(commandName)  { return commandName in this.plugins; }
+    // mengambil daftar semua command
     commandList()     { return Object.keys(this.plugins); }
+    // mengelompokkan command berdasarkan nama file
     commandsByFile()  {
         const result = {};
         for (const [filePath, cmds] of Object.entries(this.files)) {

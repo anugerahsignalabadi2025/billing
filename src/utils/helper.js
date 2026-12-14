@@ -1,4 +1,5 @@
-/** Format detik ke string human-readable (1 hari 2 jam 3 menit) */
+// # untuk fungsi bantu format teks dan informasi grup
+/** mengubah jumlah detik menjadi hari, jam, menit, dan detik */
 function formatUptime(seconds) {
     const d = Math.floor(seconds / 86400);
     const h = Math.floor((seconds % 86400) / 3600);
@@ -12,7 +13,7 @@ function formatUptime(seconds) {
     return parts.join(' ');
 }
 
-/** Format nomor ke JID WhatsApp (support: 08xx, 628xx, atau tanpa prefix) */
+/** mengubah nomor telepon menjadi alamat WhatsApp */
 function formatJid(number) {
     let n = number.replace(/\D/g, '');
     if (n.startsWith('0'))  n = '62' + n.slice(1);
@@ -20,10 +21,10 @@ function formatJid(number) {
     return n + '@s.whatsapp.net';
 }
 
-/** Delay/pause execution */
+/** menunggu selama beberapa milidetik */
 function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
-/** Format bytes ke string human-readable */
+/** mengubah ukuran byte menjadi KB, MB, atau GB */
 function formatBytes(bytes) {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -32,13 +33,13 @@ function formatBytes(bytes) {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
 
-/** Generate random string */
+/** membuat teks acak dengan panjang yang diminta */
 function randomString(length = 8) {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     return Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
 }
 
-/** Ambil metadata grup */
+/** mengambil informasi grup dari WhatsApp */
 async function getGroupInfo(Hanz, jid) {
     try {
         return await Hanz.groupMetadata(jid);
@@ -47,7 +48,7 @@ async function getGroupInfo(Hanz, jid) {
     }
 }
 
-/** Cek apakah user adalah admin di grup */
+/** memeriksa apakah anggota adalah admin grup */
 async function isGroupAdmin(Hanz, groupJid, userJid) {
     try {
         const { participants } = await Hanz.groupMetadata(groupJid);
@@ -74,10 +75,7 @@ const MEDIA = {
     // banner: path.join(__dirname, '../../media/banner.png'),
 };
 
-/**
- * Ambil buffer gambar dari media/ — tinggal tulis: getImage('logo')
- * Langsung siap dipakai di imageSource atau readFileSync
- */
+/** mengambil gambar dari folder media agar bisa dikirim oleh bot */
 function getImage(name = 'logo') {
     const imgPath = MEDIA[name];
     if (!imgPath || !fs.existsSync(imgPath)) return null;

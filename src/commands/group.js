@@ -1,8 +1,10 @@
+// # untuk command pengelolaan grup WhatsApp
 const { isGroupAdmin, getGroupInfo } = require('../utils/helper');
 const config = require('../config');
 const plugins = require('../utils/PluginLoader');
 const { getDevice } = require('@whiskeysockets/baileys');
 
+// menjalankan command grup seperti kick, tag, dan atur welcome
 const handler = async (m) => {
     const { command, isSuperOwner, Hanz, sender, msg, senderNumber, pushname, isOwner } = m;
     const p = config.prefix;
@@ -13,13 +15,18 @@ const handler = async (m) => {
         return;
     }
 
+    // mengambil anggota yang ditandai di pesan
     const getMentioned = () => msg.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
     const senderJid = msg.key.participant || msg.key.remoteJid;
 
+    // menyamakan format ID WhatsApp untuk dibandingkan
     const norm = (jid) => jid?.replace(/:[0-9]+/, '').split('@')[0];
+    // mengambil semua ID yang dimiliki bot
     const botIds = () => [Hanz.user?.id, Hanz.user?.lid].filter(Boolean).map(norm);
+    // mengecek apakah ID tersebut milik bot
     const isBotJid = (jid) => botIds().includes(norm(jid));
 
+    // menentukan status aktif/nonaktif dari perintah
     const resolveToggleState = (current, arg) => {
         const a = arg?.toLowerCase();
         if (a === 'on') return true;
@@ -27,6 +34,7 @@ const handler = async (m) => {
         return !current;
     };
 
+    // memeriksa apakah bot punya hak admin di grup
     const isBotAdmin = async () => {
         const meta = await getGroupInfo(Hanz, sender);
         if (!meta) return false;

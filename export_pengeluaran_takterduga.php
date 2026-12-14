@@ -1,4 +1,5 @@
 <?php
+# untuk mengekspor pengeluaran tak terduga
 require_once __DIR__ . '/auth.php';
 
 $conn = mysqli_connect("localhost", "root", "maruto33", "billing_asa");

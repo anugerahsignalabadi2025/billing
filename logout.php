@@ -1,4 +1,5 @@
 <?php
+# untuk keluar dari akun
 session_start();
 if (!empty($_SESSION['authenticated'])) {
     require_once __DIR__ . '/admin_helpers.php';
