@@ -1,0 +1,1466 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Data peta jaringan ASA: titik dan jalur yang ditampilkan oleh odp.php. -->
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ex="http://earth.google.com/kml/ext">
+<Document id="1IAXdbWPE_IHjoa99v88a5b7nSBj24oKR">
+	<ex:extension>base64;Co4BCoEBCn8KAggBEnkKdwokCiAKAwjQDxoHCNLtZRD_ASEAAAAAAADwPykAAAAAAAAAABgAEg8KCAitgO8HEP8BEKAfGAAaGgoHCP___wcQQBIICK2A7wcQ_wEYoB8gACgAIgkIARIFCP___wcqFwgBEggI____BxD_ARkAAAAAAADwPyAAEgQIARAAGgIIAA</ex:extension>
+	<name>ASA</name>
+	<visibility>0</visibility>
+	<gx:CascadingStyle kml:id="__managed_style_0230F41D6243ADBEB149_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0230F41D6243ADBEB149">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0230F41D6243ADBEB149_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0230F41D6243ADBEB149_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0955B3611043ADBEB143_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=66bb6a&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.1336</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_069C4DB99B43ADBEB146_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2.4</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2127&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0230F41D6243ADBEB149_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_08F876F15143ADBEB147_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2.4</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=ffee58&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2004</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_069C4DB99B43ADBEB146_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2127&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0102825A9043ADBEB14B_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2127&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_12937F6FB243ADBEB140_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2.4</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=66bb6a&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_12937F6FB243ADBEB140_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=66bb6a&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_12937F6FB243ADBEB140">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_12937F6FB243ADBEB140_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_12937F6FB243ADBEB140_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_02B89E238B43ADBEB14E_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_02B89E238B43ADBEB14E">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_02B89E238B43ADBEB14E_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_02B89E238B43ADBEB14E_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_02B89E238B43ADBEB14E_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_22F8ACAF7443ADBEB148_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_1A2AF23DCA43ADBEB148_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=fbc02d&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.1336</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_22F8ACAF7443ADBEB148_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0102825A9043ADBEB14B_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2127&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0A5DA6127F43ADBEB141_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_08F876F15143ADBEB147_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=ffee58&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.1336</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0A5DA6127F43ADBEB141_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0BB01641B743ADBEB144">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0BB01641B743ADBEB144_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0BB01641B743ADBEB144_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0E08A9621343ADBEB140_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.1336</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_08F876F15143ADBEB147">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_08F876F15143ADBEB147_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_08F876F15143ADBEB147_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_03763DC37B43ADBEB14C_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2.4</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_1F02F28E5643ADBEB14C">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_1F02F28E5643ADBEB14C_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_1F02F28E5643ADBEB14C_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_1A2AF23DCA43ADBEB148">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_1A2AF23DCA43ADBEB148_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_1A2AF23DCA43ADBEB148_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0955B3611043ADBEB143_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2.4</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=66bb6a&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2004</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0955B3611043ADBEB143">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0955B3611043ADBEB143_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0955B3611043ADBEB143_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0BB01641B743ADBEB144_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0E08A9621343ADBEB140_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2004</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0BB01641B743ADBEB144_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_03763DC37B43ADBEB14C">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_03763DC37B43ADBEB14C_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_03763DC37B43ADBEB14C_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_0A5DA6127F43ADBEB141">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0A5DA6127F43ADBEB141_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0A5DA6127F43ADBEB141_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_0E08A9621343ADBEB140">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0E08A9621343ADBEB140_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0E08A9621343ADBEB140_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_069C4DB99B43ADBEB146">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_069C4DB99B43ADBEB146_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_069C4DB99B43ADBEB146_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_0FDBFDDA2A43ADBEB148">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0FDBFDDA2A43ADBEB148_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0FDBFDDA2A43ADBEB148_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_22F8ACAF7443ADBEB148">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_22F8ACAF7443ADBEB148_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_22F8ACAF7443ADBEB148_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0FDBFDDA2A43ADBEB148_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=66bb6a&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.1336</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_02F9510B1D43ADBEB13E">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_02F9510B1D43ADBEB13E_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_02F9510B1D43ADBEB13E_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_1F02F28E5643ADBEB14C_normal">
+		<ex:extension>base64;Eq4BGAEiqQEKpgEKT2h0dHBzOi8vZWFydGguZ29vZ2xlLmNvbS9iYWxsb29uX2NvbXBvbmVudHMvYmFzZS8xLjEuMC4wL2NhcmRfdGVtcGxhdGUua21sI21haW4SUwpPaHR0cHM6Ly9lYXJ0aC5nb29nbGUuY29tL2JhbGxvb25fY29tcG9uZW50cy9iYXNlL2N1cnJlbnQvY2FyZF90ZW1wbGF0ZS5rbWwjbWFpbhgA</ex:extension>
+		<styleUrl>https://earth.google.com/balloon_components/base/1.1.0.0/card_template.kml#main</styleUrl>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.1336</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_02F9510B1D43ADBEB13E_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>0.9</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=303f9f&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_1A2AF23DCA43ADBEB148_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=fbc02d&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2004</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_02F9510B1D43ADBEB13E_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>0.75</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=303f9f&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_03763DC37B43ADBEB14C_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0102825A9043ADBEB14B">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0102825A9043ADBEB14B_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0102825A9043ADBEB14B_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_1F02F28E5643ADBEB14C_highlight">
+		<ex:extension>base64;Eq4BGAEiqQEKpgEKT2h0dHBzOi8vZWFydGguZ29vZ2xlLmNvbS9iYWxsb29uX2NvbXBvbmVudHMvYmFzZS8xLjEuMC4wL2NhcmRfdGVtcGxhdGUua21sI21haW4SUwpPaHR0cHM6Ly9lYXJ0aC5nb29nbGUuY29tL2JhbGxvb25fY29tcG9uZW50cy9iYXNlL2N1cnJlbnQvY2FyZF90ZW1wbGF0ZS5rbWwjbWFpbhgA</ex:extension>
+		<styleUrl>https://earth.google.com/balloon_components/base/1.1.0.0/card_template.kml#main</styleUrl>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2004</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0FDBFDDA2A43ADBEB148_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2.4</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=66bb6a&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2004</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<Placemark id="5865DCD55C000001">
+		<name>ODP Gangsalak 1</name>
+		<description><![CDATA[<div>ODP Gangsalak 1<br></div>]]></description>
+		<LookAt>
+			<longitude>98.66513862602795</longitude>
+			<latitude>3.614148584575443</latitude>
+			<altitude>18.98581954487612</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>283.3619129407452</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1F02F28E5643ADBEB14C</styleUrl>
+		<Point>
+			<coordinates>98.66442704347227,3.614326564468979,18.19304048181007</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5865DCD55C000002">
+		<name>ODP Gangsalak 2</name>
+		<LookAt>
+			<longitude>98.66387959823305</longitude>
+			<latitude>3.612002218892628</latitude>
+			<altitude>19.31496013621694</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>334.8531054352134</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0E08A9621343ADBEB140</styleUrl>
+		<Point>
+			<coordinates>98.66412656130224,3.611707073195809,18.5297014458916</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5865DCD55C000003">
+		<name>ODP Gangsalak 3</name>
+		<LookAt>
+			<longitude>98.66366834824875</longitude>
+			<latitude>3.610564748691792</latitude>
+			<altitude>19.94255107502232</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>417.5439425590595</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0E08A9621343ADBEB140</styleUrl>
+		<Point>
+			<coordinates>98.66397340660336,3.609559794987069,19.37931851401946</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5865DCD55C000004">
+		<name>RUMAH</name>
+		<LookAt>
+			<longitude>98.66293621101963</longitude>
+			<latitude>3.620129579900022</latitude>
+			<altitude>17.19739623655886</altitude>
+			<heading>260.6773977258533</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>211.3441285460794</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0FDBFDDA2A43ADBEB148</styleUrl>
+		<Point>
+			<coordinates>98.6629572798395,3.620078404080179,17.09094716856119</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5865DCD55C000005">
+		<name>ODP Swadaya</name>
+		<LookAt>
+			<longitude>98.66336305765242</longitude>
+			<latitude>3.618966292551039</latitude>
+			<altitude>17.09098563568044</altitude>
+			<heading>109.1345078144511</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>184.6233232169834</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0E08A9621343ADBEB140</styleUrl>
+		<Point>
+			<coordinates>98.66341332646937,3.618979318940523,16.97026013126737</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5865DCD55C000006">
+		<name>Masjid Nurul Islam</name>
+		<LookAt>
+			<longitude>98.6651138</longitude>
+			<latitude>3.6184313</latitude>
+			<altitude>0</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1054.184090135667</range>
+			<altitudeMode>relativeToGround</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1A2AF23DCA43ADBEB148</styleUrl>
+		<Point>
+			<altitudeMode>relativeToGround</altitudeMode>
+			<coordinates>98.66513139999999,3.6184244,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5865DCD55C000007">
+		<name>ODP Maruto</name>
+		<LookAt>
+			<longitude>98.66554541452476</longitude>
+			<latitude>3.620289642061159</latitude>
+			<altitude>0</altitude>
+			<heading>140.4970461764735</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>712.5139562831663</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0E08A9621343ADBEB140</styleUrl>
+		<Point>
+			<coordinates>98.6650602202651,3.620078515754325,-7.073241992117119e-10</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5865DCD55C000008">
+		<name>ODP SOSRO</name>
+		<description><![CDATA[<div>1/1<br></div>]]></description>
+		<LookAt>
+			<longitude>98.66418399773562</longitude>
+			<latitude>3.621713398248083</latitude>
+			<altitude>-3.536620996058559e-09</altitude>
+			<heading>140.4969771177806</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>546.5629048714829</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1F02F28E5643ADBEB14C</styleUrl>
+		<Point>
+			<coordinates>98.6622673374156,3.621260482619348,-7.073241992117119e-10</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5865DCD55C000009">
+		<name>ODP KARANGSARI</name>
+		<LookAt>
+			<longitude>98.663622679656</longitude>
+			<latitude>3.622256847243111</latitude>
+			<altitude>4.726388407080744</altitude>
+			<heading>140.4969588772563</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>311.3133630714383</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0E08A9621343ADBEB140</styleUrl>
+		<Point>
+			<coordinates>98.66306082885367,3.622233954550036,-7.073241992117119e-10</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="021FC86DA53C617DA2CB">
+		<name>43 Gg. Salak
+Medan, North Sumatra</name>
+		<Camera>
+			<gx:ViewerOptions>
+				<gx:option name="streetview"></gx:option>
+				<gx:streetViewPanoId>93j609bQcxGFYL6Iox1N2A</gx:streetViewPanoId>
+				<gx:streetViewDate>2024-07</gx:streetViewDate>
+			</gx:ViewerOptions>
+			<longitude>98.66419523771265</longitude>
+			<latitude>3.612339155102655</latitude>
+			<altitude>19.75809097290039</altitude>
+			<heading>153.8480731221468</heading>
+			<tilt>77.97818971347372</tilt>
+			<roll>0</roll>
+			<gx:fovy>59.99999999999999</gx:fovy>
+			<altitudeMode>absolute</altitudeMode>
+		</Camera>
+		<styleUrl>#__managed_style_0A5DA6127F43ADBEB141</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>98.66419523771265,3.612339155102655,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="06C30A4A2B3D4C275A5F">
+		<name>ODP SPBU</name>
+		<LookAt>
+			<longitude>98.66738272027106</longitude>
+			<latitude>3.612198813699761</latitude>
+			<altitude>20.44903687154113</altitude>
+			<heading>97.35848556837121</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>691.7822252878251</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0BB01641B743ADBEB144</styleUrl>
+		<Point>
+			<coordinates>98.66793288071327,3.612719354839761,20.02515109494439</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0F375FC3753D7B47AA60">
+		<name>ODP MASJID GANG KARTINI</name>
+		<LookAt>
+			<longitude>98.66573857359525</longitude>
+			<latitude>3.622021946593421</latitude>
+			<altitude>19.77660823442644</altitude>
+			<heading>127.3356981110992</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35.0000255501941</gx:fovy>
+			<range>545.9532202152333</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0BB01641B743ADBEB144</styleUrl>
+		<Point>
+			<coordinates>98.66787652535744,3.621450952760543,19.58300364763607</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="034B26FD5C3D82726428">
+		<name>ODP BIDAN</name>
+		<LookAt>
+			<longitude>98.66646369943359</longitude>
+			<latitude>3.620276491347698</latitude>
+			<altitude>19.87265157037053</altitude>
+			<heading>155.670900919733</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>320.4297317088276</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0BB01641B743ADBEB144</styleUrl>
+		<Point>
+			<coordinates>98.66667710916963,3.620304449302323,19.96032126151408</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="07D37DA0DC3D827405E3">
+		<name>OLT+ODP KARYA SETUJU</name>
+		<LookAt>
+			<longitude>98.66704812230449</longitude>
+			<latitude>3.61066479523214</latitude>
+			<altitude>19.41175946592374</altitude>
+			<heading>-175.9598897672976</heading>
+			<tilt>39.25250078850372</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>314.2370711790863</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0955B3611043ADBEB143</styleUrl>
+		<Point>
+			<coordinates>98.6685011285813,3.611799574061164,18.6795538153085</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="096884525B3DC0119200">
+		<name>MASJID ALKHORIYAH</name>
+		<LookAt>
+			<longitude>98.66785534023798</longitude>
+			<latitude>3.61153041647445</latitude>
+			<altitude>19.87265705779166</altitude>
+			<heading>118.0137502935443</heading>
+			<tilt>5.930445166347264</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>109.5379719582525</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_08F876F15143ADBEB147</styleUrl>
+		<Point>
+			<coordinates>98.66784118973493,3.611595170828914,19.72901717481702</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="032C8E414B3F4A630B64">
+		<name>ODP GANG LANGGAR</name>
+		<LookAt>
+			<longitude>98.6673828075608</longitude>
+			<latitude>3.622410373330449</latitude>
+			<altitude>18.42299388909463</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000021164425</gx:fovy>
+			<range>636.6750723396399</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_22F8ACAF7443ADBEB148</styleUrl>
+		<Point>
+			<coordinates>98.66829047186995,3.621804403744159,20.84702823774866</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0816CF1ABA3F4A662690">
+		<name>ODP JEMBATAN SUFINAZIS</name>
+		<LookAt>
+			<longitude>98.66391346796038</longitude>
+			<latitude>3.61688841485307</latitude>
+			<altitude>19.2646725544654</altitude>
+			<heading>154.2202720507794</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>500.3276059683412</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_02B89E238B43ADBEB14E</styleUrl>
+		<Point>
+			<coordinates>98.66391298521347,3.616915889546909,19.40543819584893</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0449EBAB463F7F35974B">
+		<name>FAHRI</name>
+		<LookAt>
+			<longitude>98.7061126992821</longitude>
+			<latitude>3.601646823460982</latitude>
+			<altitude>22.16171308458688</altitude>
+			<heading>110.3764390148113</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>302.2389087393095</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_12937F6FB243ADBEB140</styleUrl>
+		<Point>
+			<coordinates>98.70600830618849,3.601655854834471,22.44846563937104</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="077FB191EF3FBC42BC18">
+		<name>MENUJU JALAN ASAHAN</name>
+		<LookAt>
+			<longitude>98.58309986288863</longitude>
+			<latitude>3.567490454420772</latitude>
+			<altitude>33.14874750960691</altitude>
+			<heading>45.94599700476937</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>641.6008684659755</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0102825A9043ADBEB14B</styleUrl>
+		<Point>
+			<coordinates>98.5835329954735,3.567387454037391,32.43146809434382</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0B3C0D56EC3FBC4B8AE1">
+		<name>RUMAH AZKAL</name>
+		<LookAt>
+			<longitude>98.59445101892719</longitude>
+			<latitude>3.586023720440131</latitude>
+			<altitude>27.86294882247045</altitude>
+			<heading>359.9997521527364</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>843.6150166329755</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_069C4DB99B43ADBEB146</styleUrl>
+		<Point>
+			<coordinates>98.59495731530561,3.58618999692663,28.24607237406074</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0140EA4E2840569850A9">
+		<name>SINTA</name>
+		<LookAt>
+			<longitude>98.65851133273452</longitude>
+			<latitude>3.620477011956516</latitude>
+			<altitude>19.88215668491168</altitude>
+			<heading>0.0003082796821111804</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>240.0347980447623</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_069C4DB99B43ADBEB146</styleUrl>
+		<Point>
+			<coordinates>98.65858570665235,3.62036792173335,18.97545584485575</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="03C76203E040DE374587">
+		<name>Bengkel</name>
+		<Camera>
+			<gx:ViewerOptions>
+				<gx:option name="streetview"></gx:option>
+				<gx:streetViewPanoId>EeDzj4f1R2sdObWpALBDow</gx:streetViewPanoId>
+				<gx:streetViewDate>2024-07</gx:streetViewDate>
+			</gx:ViewerOptions>
+			<longitude>98.66850710812106</longitude>
+			<latitude>3.620515337732822</latitude>
+			<altitude>20.97693252563477</altitude>
+			<heading>341.7562239109372</heading>
+			<tilt>83.79253354050913</tilt>
+			<roll>0</roll>
+			<gx:fovy>59.99999999999999</gx:fovy>
+			<altitudeMode>absolute</altitudeMode>
+		</Camera>
+		<styleUrl>#__managed_style_0A5DA6127F43ADBEB141</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>98.66850710812106,3.620515337732822,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0F109E2346410CD5A2EE">
+		<name>RIVER</name>
+		<LookAt>
+			<longitude>98.67214872100561</longitude>
+			<latitude>3.612053353154047</latitude>
+			<altitude>19.95058018220542</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>561.2389397033986</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_08F876F15143ADBEB147</styleUrl>
+		<Point>
+			<coordinates>98.67174090418689,3.612363826037991,22.68041542818307</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="076B2535D442030D6353">
+		<name>LORONG 14</name>
+		<LookAt>
+			<longitude>98.66976250037999</longitude>
+			<latitude>3.617522877493551</latitude>
+			<altitude>19.89537413392646</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>844.0637349565804</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_22F8ACAF7443ADBEB148</styleUrl>
+		<Point>
+			<coordinates>98.6699441853326,3.617392798047596,20.14224501018512</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0FCCCFB6C7425A67BBD9">
+		<name>CITARUM</name>
+		<LookAt>
+			<longitude>98.59550523583911</longitude>
+			<latitude>3.582086986336799</latitude>
+			<altitude>28.04291262105422</altitude>
+			<heading>-37.70058418937138</heading>
+			<tilt>1.19134227834439</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>457.1660950197838</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_22F8ACAF7443ADBEB148</styleUrl>
+		<Point>
+			<coordinates>98.59543250783865,3.582050629648037,28.19796974646818</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0D076D42C9428A9E9938">
+		<name>Untitled path</name>
+		<LookAt>
+			<longitude>98.59442075823029</longitude>
+			<latitude>3.583872179411364</latitude>
+			<altitude>28.47360900026538</altitude>
+			<heading>2.864790038433042</heading>
+			<tilt>23.08997464201471</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>737.8469159769884</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_22F8ACAF7443ADBEB148</styleUrl>
+		<LineString>
+			<coordinates>
+				98.59495621381623,3.586227860497972,0 98.59500810414507,3.585756418723907,0 98.59502134994449,3.585711138043111,0 98.59516285952662,3.585732832844901,0 98.59508316598233,3.584993133371471,0 98.59518366321714,3.584943275975867,0 98.59510123061153,3.584201062557877,0 98.59537007902178,3.584157529728992,0 98.59437970909875,3.582087072686378,0 98.5953986680415,3.582087603471126,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0EFA3B2B09428C9491D3">
+		<name>Untitled path</name>
+		<LookAt>
+			<longitude>98.59393803235157</longitude>
+			<latitude>3.584229964425422</latitude>
+			<altitude>27.6054714034034</altitude>
+			<heading>-37.70035464345524</heading>
+			<tilt>1.110800501837558</tilt>
+			<gx:fovy>34.99999999999313</gx:fovy>
+			<range>1389.498750405328</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0230F41D6243ADBEB149</styleUrl>
+		<LineString>
+			<coordinates>
+				98.59494746789777,3.586213979532609,0 98.59501740634396,3.585697709557371,0 98.59462653726854,3.585628280440205,0 98.59452688763582,3.585279951243432,0 98.59436554092692,3.584152138372058,0 98.5935660516646,3.582419820682257,0 98.59337223296063,3.582050409952015,0 98.59540078372024,3.58208016739986,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0D46DCBFAB42AE1F9DCF">
+		<name>Untitled path</name>
+		<LookAt>
+			<longitude>98.66750446555167</longitude>
+			<latitude>3.618572543338456</latitude>
+			<altitude>19.25966076782709</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>218.598184060902</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_22F8ACAF7443ADBEB148</styleUrl>
+		<LineString>
+			<coordinates>
+				98.66899404696554,3.617974862568181,0 98.66804466341483,3.617824417766624,0 98.6673494083785,3.617935663510868,0 98.66679329676798,3.617940958348628,0 98.66695833892776,3.618445435484531,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="077E0A353443387709D4">
+		<name>OlT RUMAH YONO</name>
+		<LookAt>
+			<longitude>98.63900071956348</longitude>
+			<latitude>3.60032603278006</latitude>
+			<altitude>25.13608979159906</altitude>
+			<heading>329.597166745714</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>139.233981417965</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_03763DC37B43ADBEB14C</styleUrl>
+		<Point>
+			<coordinates>98.6389668674752,3.600303947011464,25.16824269845505</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="075D977FB74338782A8B">
+		<name>1/4 1/8</name>
+		<LookAt>
+			<longitude>98.63930897794803</longitude>
+			<latitude>3.600968848111725</latitude>
+			<altitude>24.02127981911239</altitude>
+			<heading>118.3958906660599</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>164.5913412871233</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_02F9510B1D43ADBEB13E</styleUrl>
+		<Point>
+			<coordinates>98.63922151889115,3.600993311282475,24.02511931915985</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0A729481964338793C7C">
+		<name>1/4 1/8</name>
+		<LookAt>
+			<longitude>98.64280694513337</longitude>
+			<latitude>3.600875233712786</latitude>
+			<altitude>23.79490940075445</altitude>
+			<heading>75.47167414252229</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>176.7671947923918</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_02F9510B1D43ADBEB13E</styleUrl>
+		<Point>
+			<coordinates>98.64276393230256,3.600971693729656,23.62494456480912</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0916B8B8144366F325F2">
+		<name>Budi Luhur</name>
+		<LookAt>
+			<longitude>98.63467540011361</longitude>
+			<latitude>3.595825292157787</latitude>
+			<altitude>25.09012598789586</altitude>
+			<heading>354.0983263000375</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00001592314627</gx:fovy>
+			<range>265.4995397317543</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_22F8ACAF7443ADBEB148</styleUrl>
+		<LineString>
+			<coordinates>
+				98.63922144733726,3.601002917118149,0 98.63956426394569,3.601001876520411,0 98.6395099008959,3.598739526483329,0 98.63951405275873,3.597710584411649,0 98.63938184805509,3.597641013295644,0 98.63932709093697,3.59555317702055,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+</Document>
+</kml>

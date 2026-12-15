@@ -1,5 +1,5 @@
 <?php
-# untuk menyalin data antar admin
+# Menyalin data pelanggan atau keuangan ke admin utama, termasuk relasi ODP dan nama file KTP.
 require_once __DIR__ . '/auth.php';
 
 if (empty($_SESSION['is_superadmin'])) {
@@ -25,8 +25,8 @@ if (!isset($destinations[$entity]) || !$id || !$sourceOwnerId ||
 }
 
 $copySql = [
-    'customer' => "INSERT INTO datapelangganasa (nama, notlp, ip, alamat, paket, tanggal_pemasangan, owner_admin_id)
-        SELECT nama, notlp, ip, alamat, paket, tanggal_pemasangan, NULL
+    'customer' => "INSERT INTO datapelangganasa (nama, notlp, ip, alamat, paket, tanggal_pemasangan, odp_id, ktp_storage_key, ktp_original_name, owner_admin_id)
+        SELECT nama, notlp, ip, alamat, paket, tanggal_pemasangan, odp_id, ktp_storage_key, ktp_original_name, NULL
         FROM datapelangganasa WHERE id = ? AND owner_admin_id = ?",
     'omset' => "INSERT INTO omset (customer_id, nama, notlp, alamat, nominal, dibayar, tanggal, paket, periode, metode_pembayaran, catatan, owner_admin_id)
         SELECT customer_id, nama, notlp, alamat, nominal, dibayar, tanggal, paket, periode, metode_pembayaran, catatan, NULL

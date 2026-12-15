@@ -1,5 +1,5 @@
 <?php
-# untuk mengubah data pelanggan
+# Form edit pelanggan, termasuk mengganti pilihan ODP dan file KTP.
 require_once __DIR__ . '/auth.php';
 
 $conn = mysqli_connect("localhost", "root", "maruto33", "billing_asa");
@@ -28,22 +28,87 @@ if (!$data) {
     exit;
 }
 
+$odpResult = mysqli_query($conn, 'SELECT id, nama FROM odp WHERE 1=1' . billing_odp_scope_sql() . ' ORDER BY nama');
+if (!$odpResult) {
+    http_response_code(500);
+    die('Gagal mengambil daftar ODP: ' . htmlspecialchars(mysqli_error($conn), ENT_QUOTES, 'UTF-8'));
+}
+$odpOptions = [];
+while ($odpRow = mysqli_fetch_assoc($odpResult)) {
+    $odpOptions[] = $odpRow;
+}
+
 $message = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    if (!hash_equals(
+        $_SESSION['csrf_token'] ?? '',
+        is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : ''
+    )) {
+        $message = 'Permintaan tidak valid. Muat ulang halaman dan coba lagi.';
+    }
+
     $nama = trim($_POST["nama"] ?? "");
     $notlp = trim($_POST["notlp"] ?? "");
     $alamat = trim($_POST["alamat"] ?? "");
     $paket = trim($_POST["paket"] ?? "");
     $tanggal_pemasangan = trim($_POST["tanggal_pemasangan"] ?? "");
+    $postedOdpId = trim((string) ($_POST["odp_id"] ?? ''));
+    $odpId = null;
+    if ($postedOdpId !== '') {
+        $validatedOdpId = filter_var($postedOdpId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($validatedOdpId === false) {
+            $message = 'Pilihan ODP tidak valid.';
+        } else {
+            $odpId = $validatedOdpId;
+        }
+    }
+    if ($odpId !== null) {
+        $checkOdp = mysqli_prepare($conn, 'SELECT id FROM odp WHERE id = ?' . billing_odp_scope_sql());
+        if (!$checkOdp) {
+            http_response_code(500);
+            die('Gagal memeriksa ODP: ' . htmlspecialchars(mysqli_error($conn), ENT_QUOTES, 'UTF-8'));
+        }
+        mysqli_stmt_bind_param($checkOdp, 'i', $odpId);
+        if (!mysqli_stmt_execute($checkOdp)) {
+            $error = mysqli_stmt_error($checkOdp);
+            mysqli_stmt_close($checkOdp);
+            http_response_code(500);
+            die('Gagal memeriksa ODP: ' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8'));
+        }
+        $checkResult = mysqli_stmt_get_result($checkOdp);
+        if (!$checkResult) {
+            $error = mysqli_stmt_error($checkOdp);
+            mysqli_stmt_close($checkOdp);
+            http_response_code(500);
+            die('Gagal membaca pemeriksaan ODP: ' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8'));
+        }
+        if (mysqli_num_rows($checkResult) === 0) {
+            mysqli_stmt_close($checkOdp);
+            $message = 'ODP yang dipilih tidak tersedia.';
+        } else {
+            mysqli_stmt_close($checkOdp);
+        }
+    }
 
-    $query = "UPDATE datapelangganasa SET nama = NULLIF(?, ''), notlp = NULLIF(?, ''), alamat = NULLIF(?, ''), paket = NULLIF(?, ''), tanggal_pemasangan = NULLIF(?, '') WHERE id = ?" . billing_data_scope_sql();
-    $stmt = mysqli_prepare($conn, $query);
+    $ktpUpload = $message === '' ? billing_save_ktp_upload($_FILES['ktp'] ?? null) : ['storage_key' => null, 'original_name' => null, 'error' => null];
+    if ($ktpUpload['error'] !== null) {
+        $message = $ktpUpload['error'];
+    }
+
+    $query = "UPDATE datapelangganasa SET nama = NULLIF(?, ''), notlp = NULLIF(?, ''), alamat = NULLIF(?, ''), paket = NULLIF(?, ''), tanggal_pemasangan = NULLIF(?, ''), odp_id = NULLIF(?, 0), ktp_storage_key = COALESCE(?, ktp_storage_key), ktp_original_name = COALESCE(?, ktp_original_name) WHERE id = ?" . billing_data_scope_sql();
+    $stmt = $message === '' ? mysqli_prepare($conn, $query) : false;
 
     if ($stmt) {
-        mysqli_stmt_bind_param($stmt, "sssssi", $nama, $notlp, $alamat, $paket, $tanggal_pemasangan, $id);
+        $odpIdForUpdate = $odpId ?? 0;
+        $ktpStorageKey = $ktpUpload['storage_key'];
+        $ktpOriginalName = $ktpUpload['original_name'];
+        mysqli_stmt_bind_param($stmt, "sssssissi", $nama, $notlp, $alamat, $paket, $tanggal_pemasangan, $odpIdForUpdate, $ktpStorageKey, $ktpOriginalName, $id);
 
         if (mysqli_stmt_execute($stmt)) {
+            if ($ktpStorageKey !== null && !empty($data['ktp_storage_key']) && !billing_delete_unused_ktp_upload($conn, $data['ktp_storage_key'])) {
+                error_log('Unable to remove previous KTP upload for customer ' . (int) $id);
+            }
             echo "
                     <script>
                         alert('Data pelanggan berhasil diperbarui!');
@@ -53,11 +118,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             exit;
         } else {
             $message = "Data gagal diperbarui: " . mysqli_stmt_error($stmt);
+            if ($ktpStorageKey !== null) {
+                billing_delete_ktp_upload($ktpStorageKey);
+            }
         }
 
         mysqli_stmt_close($stmt);
-    } else {
+    } elseif ($message === '') {
         $message = "Query gagal dipersiapkan: " . mysqli_error($conn);
+        if ($ktpUpload['storage_key'] !== null) {
+            billing_delete_ktp_upload($ktpUpload['storage_key']);
+        }
     }
 }
 ?>
@@ -148,10 +219,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         </div>
                         <div class="card-body">
                             <?php if ($message !== ""): ?>
-                                <div class="alert alert-danger" role="alert"><?php echo $message; ?></div>
+                                <div class="alert alert-danger" role="alert"><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></div>
                             <?php endif; ?>
 
-                            <form method="POST" action="">
+                            <form method="POST" action="" enctype="multipart/form-data">
+                                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                                 <div class="form-group">
                                     <label for="nama">Nama</label>
                                     <input type="text" class="form-control" id="nama" name="nama" value="<?php echo htmlspecialchars($data['nama'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
@@ -175,6 +247,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 <div class="form-group">
                                     <label for="tanggal_pemasangan">Tanggal Pemasangan</label>
                                     <input type="date" class="form-control date-picker-input" id="tanggal_pemasangan" name="tanggal_pemasangan" value="<?php echo htmlspecialchars($data['tanggal_pemasangan'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="odp_id">ODP</label>
+                                    <select class="form-control" id="odp_id" name="odp_id">
+                                        <option value="">Belum ditentukan</option>
+                                        <?php foreach ($odpOptions as $odpOption): ?>
+                                            <option value="<?= (int) $odpOption['id']; ?>" <?= (string) ($_POST['odp_id'] ?? $data['odp_id'] ?? '') === (string) $odpOption['id'] ? 'selected' : ''; ?>>
+                                                <?= htmlspecialchars($odpOption['nama'], ENT_QUOTES, 'UTF-8'); ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ktp">File KTP</label>
+                                    <?php if (!empty($data['ktp_original_name'])): ?>
+                                        <div class="small text-muted mb-2">File saat ini: <?= htmlspecialchars($data['ktp_original_name'], ENT_QUOTES, 'UTF-8'); ?></div>
+                                    <?php endif; ?>
+                                    <input type="file" class="form-control-file" id="ktp" name="ktp" accept=".jpg,.jpeg,.png,.webp,.pdf">
+                                    <small class="form-text text-muted">Pilih file baru jika ingin mengganti. Format JPG, PNG, WEBP, atau PDF; maksimal 5 MB.</small>
                                 </div>
 
                                 <button type="submit" class="btn btn-primary">Update</button>

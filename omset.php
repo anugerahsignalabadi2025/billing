@@ -630,7 +630,7 @@ mysqli_free_result($paymentHistoryResult);
                     </button>
                 </div>
                 <div class="modal-body">
-                    <p class="text-muted small">Daftar tagihan yang belum lunas, diurutkan dari tanggal jatuh tempo paling awal.</p>
+                    <p class="text-muted small">telecom</p>
                     <ul class="list-group list-group-flush overdue-list">
                         <?php foreach ($overdueOmset as $overdueRow): ?>
                             <li class="list-group-item px-0 d-flex justify-content-between align-items-center">

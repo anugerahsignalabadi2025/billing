@@ -1,5 +1,5 @@
 <?php
-# untuk mengekspor data pelanggan
+# Ekspor daftar pelanggan; kunci penyimpanan file KTP tidak disertakan.
 require_once __DIR__ . '/auth.php';
 
 $conn = mysqli_connect("localhost", "root", "maruto33", "billing_asa");
@@ -21,6 +21,7 @@ if (!$result) {
 
 $data = [];
 while ($row = mysqli_fetch_assoc($result)) {
+    unset($row['ktp_storage_key']);
     $data[] = $row;
 }
 

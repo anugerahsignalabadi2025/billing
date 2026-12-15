@@ -1,5 +1,5 @@
 <?php
-# untuk fungsi database, hak akses, dan aktivitas admin
+# Fungsi bersama database dan admin, termasuk validasi serta penyimpanan KTP.
 # membuka koneksi ke database
 function billing_db_connect()
 {
@@ -369,6 +369,125 @@ function billing_data_scope_sql($alias = '', $column = 'owner_admin_id')
     }
 
     return ' AND ' . $qualifiedColumn . ' = ' . (int) $ownerId;
+}
+
+# membatasi ODP yang dapat dipakai bersama atau milik admin aktif
+function billing_odp_scope_sql($alias = '')
+{
+    if (!empty($_SESSION['is_superadmin']) && !isset($_SESSION['acting_as_admin_id'])) {
+        return '';
+    }
+
+    $ownerId = billing_data_owner_id();
+    if ($ownerId === null) {
+        return ' AND 1=0';
+    }
+
+    $qualifiedColumn = $alias === '' ? 'owner_admin_id' : $alias . '.owner_admin_id';
+    return ' AND (' . $qualifiedColumn . ' IS NULL OR ' . $qualifiedColumn . ' = ' . (int) $ownerId . ')';
+}
+
+# menyimpan KTP di luar direktori publik dan hanya menyimpan nama file aman
+function billing_save_ktp_upload($upload)
+{
+    $emptyUpload = ['storage_key' => null, 'original_name' => null, 'error' => null];
+    if (!is_array($upload) || !isset($upload['error'])) {
+        return $emptyUpload;
+    }
+
+    if ((int) $upload['error'] === UPLOAD_ERR_NO_FILE) {
+        return $emptyUpload;
+    }
+    if ((int) $upload['error'] !== UPLOAD_ERR_OK) {
+        return ['storage_key' => null, 'original_name' => null, 'error' => 'Unggah KTP gagal. Coba pilih file kembali.'];
+    }
+    if (!isset($upload['size'], $upload['tmp_name'], $upload['name']) || !is_string($upload['tmp_name']) ||
+        !is_numeric($upload['size']) || (int) $upload['size'] < 1 || (int) $upload['size'] > 5 * 1024 * 1024) {
+        return ['storage_key' => null, 'original_name' => null, 'error' => 'Ukuran file KTP harus lebih dari 0 dan maksimal 5 MB.'];
+    }
+    if (!is_uploaded_file($upload['tmp_name'])) {
+        return ['storage_key' => null, 'original_name' => null, 'error' => 'File KTP tidak valid. Silakan unggah ulang.'];
+    }
+
+    $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
+    if ($fileInfo === false) {
+        return ['storage_key' => null, 'original_name' => null, 'error' => 'Pemeriksaan jenis file KTP tidak tersedia di server.'];
+    }
+    $mimeType = finfo_file($fileInfo, $upload['tmp_name']);
+    finfo_close($fileInfo);
+    $extensionByMime = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp',
+        'application/pdf' => 'pdf',
+    ];
+    if (!is_string($mimeType) || !isset($extensionByMime[$mimeType])) {
+        return ['storage_key' => null, 'original_name' => null, 'error' => 'Format KTP harus JPG, PNG, WEBP, atau PDF.'];
+    }
+
+    $originalName = basename(str_replace('\\', '/', (string) $upload['name']));
+    $originalName = preg_replace('/[\x00-\x1F\x7F]/u', '', $originalName);
+    $originalName = trim((string) $originalName);
+    if ($originalName === '') {
+        $originalName = 'KTP.' . $extensionByMime[$mimeType];
+    }
+    $originalName = mb_substr($originalName, 0, 255, 'UTF-8');
+
+    $directory = dirname(__DIR__) . '/billing-private/ktp';
+    if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
+        return ['storage_key' => null, 'original_name' => null, 'error' => 'Folder penyimpanan KTP tidak dapat dibuat.'];
+    }
+    if (!is_writable($directory)) {
+        return ['storage_key' => null, 'original_name' => null, 'error' => 'Folder penyimpanan KTP tidak dapat ditulis oleh server.'];
+    }
+
+    $storageKey = bin2hex(random_bytes(16)) . '.' . $extensionByMime[$mimeType];
+    if (!move_uploaded_file($upload['tmp_name'], $directory . '/' . $storageKey)) {
+        return ['storage_key' => null, 'original_name' => null, 'error' => 'File KTP gagal disimpan. Periksa izin folder penyimpanan.'];
+    }
+
+    return ['storage_key' => $storageKey, 'original_name' => $originalName, 'error' => null];
+}
+
+# menghapus file KTP berdasarkan kunci acak buatan server
+function billing_delete_ktp_upload($storageKey)
+{
+    if (!is_string($storageKey) || !preg_match('/^[a-f0-9]{32}\.(jpg|png|webp|pdf)$/', $storageKey)) {
+        return false;
+    }
+
+    $path = dirname(__DIR__) . '/billing-private/ktp/' . $storageKey;
+    return !is_file($path) || unlink($path);
+}
+
+# menghapus unggahan KTP lama hanya jika tidak dipakai pelanggan lain
+function billing_delete_unused_ktp_upload($connection, $storageKey)
+{
+    if (!is_string($storageKey) || !preg_match('/^[a-f0-9]{32}\.(jpg|png|webp|pdf)$/', $storageKey)) {
+        return false;
+    }
+
+    $stmt = mysqli_prepare($connection, 'SELECT COUNT(*) AS references_count FROM datapelangganasa WHERE ktp_storage_key = ?');
+    if (!$stmt) {
+        error_log('Unable to check KTP upload references: ' . mysqli_error($connection));
+        return false;
+    }
+    mysqli_stmt_bind_param($stmt, 's', $storageKey);
+    if (!mysqli_stmt_execute($stmt)) {
+        error_log('Unable to check KTP upload references: ' . mysqli_stmt_error($stmt));
+        mysqli_stmt_close($stmt);
+        return false;
+    }
+    $result = mysqli_stmt_get_result($stmt);
+    if (!$result) {
+        error_log('Unable to read KTP upload references: ' . mysqli_stmt_error($stmt));
+        mysqli_stmt_close($stmt);
+        return false;
+    }
+    $row = mysqli_fetch_assoc($result);
+    mysqli_stmt_close($stmt);
+
+    return (int) ($row['references_count'] ?? 0) > 0 || billing_delete_ktp_upload($storageKey);
 }
 
 # menyiapkan tabel pembayaran dan memindahkan data pembayaran lama

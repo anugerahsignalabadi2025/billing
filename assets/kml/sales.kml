@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Data peta jaringan SALES: titik lokasi yang ditampilkan oleh odp.php. -->
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ex="http://earth.google.com/kml/ext">
+<Document id="1O-pPPyaIYUg27xTt2bHsE0YLmJnNKvN5">
+	<ex:extension>base64;Co4BCoEBCn8KAggBEnkKdwokCiAKAwjQDxoHCNLtZRD_ASEAAAAAAADwPykAAAAAAAAAABgAEg8KCAitgO8HEP8BEKAfGAAaGgoHCP___wcQQBIICK2A7wcQ_wEYoB8gACgAIgkIARIFCP___wcqFwgBEggI____BxD_ARkAAAAAAADwPyAAEgQIARAAGgIIAA</ex:extension>
+	<name>SALES</name>
+	<visibility>0</visibility>
+	<gx:CascadingStyle kml:id="__managed_style_1B7A04B6DF43ADBEA934_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.8</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_1B7A04B6DF43ADBEA934">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_1B7A04B6DF43ADBEA934_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_1B7A04B6DF43ADBEA934_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0A24D3D28B43ADBEA931_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0A24D3D28B43ADBEA931_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0467DF924E43ADBEA934_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.8</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2127&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+				<scale>0.75</scale>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_1B7A04B6DF43ADBEA934_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.5</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0A24D3D28B43ADBEA931">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0A24D3D28B43ADBEA931_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0A24D3D28B43ADBEA931_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0467DF924E43ADBEA934_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.5</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2127&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+				<scale>0.75</scale>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0467DF924E43ADBEA934">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0467DF924E43ADBEA934_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0467DF924E43ADBEA934_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0B7887A94D437AA994A9">
+		<name>OLT RUMAH HARYONO</name>
+		<LookAt>
+			<longitude>98.6389722</longitude>
+			<latitude>3.6003056</latitude>
+			<altitude>0</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1054.207644351762</range>
+			<altitudeMode>relativeToGround</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0467DF924E43ADBEA934</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>98.6389722,3.6003056,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0442FD7E07437AAD47B4">
+		<name>1/4 1/8</name>
+		<LookAt>
+			<longitude>98.63922219999999</longitude>
+			<latitude>3.601</latitude>
+			<altitude>0</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1054.206744158234</range>
+			<altitudeMode>relativeToGround</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0A24D3D28B43ADBEA931</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>98.63922220000001,3.601,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0F1FC26674437AB026F9">
+		<name>1/4 1/8</name>
+		<LookAt>
+			<longitude>98.64277779999999</longitude>
+			<latitude>3.600972199999999</latitude>
+			<altitude>0</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1054.206780200417</range>
+			<altitudeMode>relativeToGround</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0A24D3D28B43ADBEA931</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>98.64277779999999,3.6009722,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="04426BD808437AB9BBA0">
+		<name>LORONG 14</name>
+		<LookAt>
+			<longitude>98.66994439999999</longitude>
+			<latitude>3.617388900000001</latitude>
+			<altitude>0</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1054.18544792562</range>
+			<altitudeMode>relativeToGround</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0A24D3D28B43ADBEA931</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>98.66994440000001,3.6173889,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="051143A847437AD241BE">
+		<name>ODP</name>
+		<LookAt>
+			<longitude>98.64100411271322</longitude>
+			<latitude>3.59527940174884</latitude>
+			<altitude>24.19290609311319</altitude>
+			<heading>292.1877037005544</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>499.7140485580894</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1B7A04B6DF43ADBEA934</styleUrl>
+		<Point>
+			<coordinates>98.64098399072731,3.59532288942912,24.15476123359772</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="014E3A4C34437AD30550">
+		<name>ODP</name>
+		<LookAt>
+			<longitude>98.6392950937006</longitude>
+			<latitude>3.596306078537785</latitude>
+			<altitude>25.33053524539746</altitude>
+			<heading>320.876889782712</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>499.0489441668616</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1B7A04B6DF43ADBEA934</styleUrl>
+		<Point>
+			<coordinates>98.63933568135387,3.595620589357106,25.16306729358297</coordinates>
+		</Point>
+	</Placemark>
+</Document>
+</kml>
